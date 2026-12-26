@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 20px;
+        }
+        .bar {
+            width: 20px;
+            margin: 0 2px;
+            background-color: skyblue;
+            transition: height 0.3s ease, background-color 0.3s ease;
+        }
+        .highlight {
+            background-color: red; /* 高亮当前比较的元素 */
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h1>冒泡排序可视化</h1>
+    <div id="container"></div>
+    <button onclick="startBubbleSort()">开始排序</button>
+
+    <script>
+        // 初始化数据
+        const container = document.getElementById('container');
+        const arraySize = 20; // 数组大小
+        let array = [];
+        let isSorting = false;
+
+        // 生成随机数组
+        function generateRandomArray() {
+            array = [];
+            container.innerHTML = ''; // 清空容器
+            for (let i = 0; i < arraySize; i++) {
+                const value = Math.floor(Math.random() * 100) + 1; // 随机高度
+                array.push(value);
+                createBar(value);
+            }
+        }
+
+        // 创建柱状图
+        function createBar(height) {
+            const bar = document.createElement('div');
+            bar.style.height = `${height * 4}px`; // 放大高度以便观察
+            bar.classList.add('bar');
+            container.appendChild(bar);
+        }
+
+        // 冒泡排序算法
+        async function bubbleSort() {
+            if (isSorting) return;
+            isSorting = true;
+
+            const n = array.length;
+            for (let i = 0; i < n - 1; i++) {
+                for (let j = 0; j < n - i - 1; j++) {
+                    const bars = Array.from(container.children); // 获取所有柱状图
+                    highlightBars(bars[j], bars[j + 1]); // 高亮当前比较的两个柱子
+
+                    await sleep(500); // 模拟延迟，便于观察
+
+                    if (array[j] > array[j + 1]) {
+                        // 交换元素
+                        [array[j], array[j + 1]] = [array[j + 1], array[j]];
+                        swapBars(bars[j], bars[j + 1]);
+                    }
+
+                    unhighlightBars(bars[j], bars[j + 1]); // 取消高亮
+                }
+            }
+
+            isSorting = false;
+        }
+
+        // 高亮柱状图
+        function highlightBars(bar1, bar2) {
+            bar1.classList.add('highlight');
+            bar2.classList.add('highlight');
+        }
+
+        // 取消高亮柱状图
+        function unhighlightBars(bar1, bar2) {
+            bar1.classList.remove('highlight');
+            bar2.classList.remove('highlight');
+        }
+
+        // 交换柱状图位置
+        function swapBars(bar1, bar2) {
+            const tempHeight = bar1.style.height;
+            bar1.style.height = bar2.style.height;
+            bar2.style.height = tempHeight;
+        }
+
+        // 延迟函数
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // 开始排序
+        function startBubbleSort() {
+            generateRandomArray(); // 每次重新生成随机数组
+            bubbleSort();
+        }
+
+        // 页面加载时初始化
+        window.onload = generateRandomArray;
+    </script>
+{% endblock %}

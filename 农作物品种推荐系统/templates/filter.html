@@ -1,0 +1,367 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="../static/css/list.css"/>
+    <link rel="stylesheet" type="text/css" href="../static/css/filter.css">
+
+{% endblock %}
+
+
+
+
+
+{% block content %}
+    <div class="w1200">
+        <div class="list-screen">
+            <div style="padding:10px 30px 10px 10px;">
+                <div class="screen-term">
+                    <div class="selectNumberScreen">
+                        <div id="selectList" class="screenBox screenBackground">
+                            <dl class="listIndex" attr="地理位置">
+                                <dt>地理位置</dt>
+                                <dd>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="99" values1="1"
+                                           attrval="1-99">华东区</a></label>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="300" values1="100"
+                                           attrval="100-300">华南区 </a></label>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="600" values1="300"
+                                           attrval="300-600">华北区</a></label>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="1500" values1="600"
+                                           attrval="5000以上">华中区</a></label>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="1500" values1="600"
+                                           attrval="5000以上">西南区</a></label>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="1500" values1="600"
+                                           attrval="5000以上">西北区</a></label>
+                                    <label>
+                                        <input name="radio2" type="radio" value=""/>
+                                        <a href="javascript:;" values2="1500" values1="600"
+                                           attrval="5000以上">东北区</a></label>
+
+                                </dd>
+                            </dl>
+                            <dl class=" listIndex" attr="生长周期">
+                                <dt>生长周期</dt>
+                                <dd>
+                                    <label>
+                                        <input name="radio3" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="30-60天"> 30-60天</a>
+                                    </label>
+                                    <label>
+                                        <input name="radio3" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="60-90天"> 60-90天</a>
+                                    </label>
+                                    <label>
+                                        <input name="radio3" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1=""
+                                           attrval="90-180天">90-180天</a></label>
+                                    <label>
+                                        <input name="radio3" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1=""
+                                           attrval="180-365天">180-365天</a></label>
+                                    <label>
+                                        <input name="radio3" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="">365天以上</a></label>
+                                </dd>
+                            </dl>
+                            <dl class="listIndex" attr="terminal_brand_s">
+                                <dt>作物产量</dt>
+                                <dd>
+                                    <label>
+                                        <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="0-100">0-100</a></label>
+
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="100-200">100-200</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1="" attrval="200-300">200-300</a>
+                                        </label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1="" attrval="300-400">300-400</a>
+                                        </label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="400-500">400-500</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="500-600">500-600</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="600-700">600-700</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="700-800">700-800</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="800-900">800-900</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1="" attrval="900-1000">900-1000</a></label>
+                                        <label>
+                                            <input name="radio4" type="radio" value="" autocomplete="off"/>
+                                            <a href="javascript:;" values2="" values1=""
+                                               attrval="1000以上">1000以上</a></label>
+                                </dd>
+                            </dl>
+                            <dl class=" listIndex" attr="作物类别">
+                                <dt>作物类别</dt>
+                                <dd>
+                                    <label>
+                                        <input name="radio5" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="小麦"> 小麦</a>
+                                    </label>
+                                    <label>
+                                        <input name="radio5" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="棉花"> 棉花</a>
+                                    </label>
+                                    <label>
+                                        <input name="radio5" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1=""
+                                           attrval="玉米">玉米</a></label>
+                                    <label>
+                                        <input name="radio5" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1=""
+                                           attrval="水稻">水稻</a></label>
+                                </dd>
+                            </dl>
+                            <dl class=" listIndex" attr="适应环境">
+                                <dt>适应环境</dt>
+                                <dd>
+                                    <label>
+                                        <input name="radio6" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="黏土">黏土</a>
+                                    </label>
+                                    <label>
+                                        <input name="radio6" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="沙质土壤">沙质土壤</a>
+                                    </label>
+
+                                    <label>
+                                        <input name="radio6" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="酸性土壤">酸性土壤</a>
+                                    </label>
+                                    <label>
+                                        <input name="radio6" type="radio" value="" autocomplete="off"/>
+                                        <a href="javascript:;" values2="" values1="" attrval="中性土壤">中性土壤</a>
+                                    </label>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hasBeenSelected clearfix"><span
+                    id="time-num"><font id="count1">{{ crop_variety | length }}</font>种农作物</span>
+              <div style="float:right;" class="eliminateCriteria">【清空全部】</div>
+                <dl>
+                    <dt>已选条件：</dt>
+                    <dd style="display: none" class=clearDd>
+                        <div class=clearList></div>
+                </dl>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body pb-2">
+                            <div class="row" id="html">
+                                {% for i in crop_variety %}
+                                    <div class="col-xl-3 col-lg-3 col-md-3">
+                                        <div class="prooduct-details-box">
+                                            <div class="media">
+                                                {% if i.crop_type == '玉米' %}
+                                                    <img src="../static/images/ym.jpg" alt="">
+                                                {% elif i.crop_type == '水稻' %}
+                                                    <img src="../static/images/sd.jpg" alt="">
+                                                {% elif i.crop_type == '小麦' %}
+                                                    <img src="../static/images/xm.jpg" alt="">
+                                                {% else %}
+                                                    <img src="../static/images/mh.jpg" alt="">
+                                                {% endif %}
+                                                <div class=" ms-3" style="text-align: center">
+                                                    <div class="product-name">
+                                                        <h6><a href="javascript:;" title="">{{ i.name }}</a></h6>
+                                                    </div>
+                                                    <div class="price">
+                                                        <div class="text-muted me-2">作物类别: {{ i.crop_type }}</div>
+                                                    </div>
+                                                    <div class="avaiabilty">
+                                                        <div class="text-success">种植区域：{{ i.area }}</div>
+                                                        <a type="button"
+                                                           class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                           id="see" href="/see/{{ i.id }}?username={{ request.user.username }}">查看详情
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    <script type="text/javascript" src="../static/js/jquery-1.5.1.js"></script><!--日期控件，JS库版本不能过高否则tab会失效-->
+    <script type="text/javascript" src="../static/js/ui.tab.js"></script>
+    <script type="text/javascript" src="../static/js/shaixuan.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var tab = new $.fn.tab({
+                tabList: "#demo1 .ui-tab-container .ui-tab-list li",
+                contentList: "#demo1 .ui-tab-container .ui-tab-content"
+            });
+            var tab = new $.fn.tab({
+                tabList: "#demo1 .ui-tab-container .ui-tab-list2 li",
+                contentList: "#demo1 .ui-tab-container .ui-tab-content2"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function (e) {
+            $("#selectList").find(".more").toggle(function () {
+                $(this).addClass("more_bg");
+                $(".more-none").show()
+            }, function () {
+                $(this).removeClass("more_bg");
+                $(".more-none").hide()
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var taboy_box = $(".lefttable-list");
+            taboy_box.children("tbody").find("tr:gt(2)").hide();
+            $(".leftbox-morea").toggle(function () {
+                    $(this).parent().prev().find("tr").show();
+                    $(this).addClass("more-i")
+                }, function () {
+                    $(this).removeClass("more-i");
+                    $(this).parent().prev().children("tbody").find("tr:gt(2)").hide();
+                }
+            );
+        });
+    </script>
+    <script>
+        // 使用 MutationObserver 监听 DOM 变化
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.addedNodes.length > 0) {
+                    // 遍历新增的节点
+                    var area = '';
+                    var growth_period = '';
+                    var yield_info = '';
+                    var yield_detail='';
+                    var environment='';
+                    $(mutation.addedNodes).each(function () {
+                        const $this = $(this);
+                        if ($this.hasClass('selectedInfor')) {
+                            // 获取 span 和 label 的值
+                            const spanValue = $this.find('span').text().trim();
+                            const labelValue = $this.find('label').text().trim();
+                            console.log(spanValue,labelValue)
+                            if (spanValue == '地理位置') {
+                                area = labelValue
+                            } else if (spanValue === '生长周期') {
+                                growth_period = labelValue;
+                            } else if(spanValue === '作物产量'){
+                                yield_info = labelValue;
+                            }else if(spanValue === '作物类别'){
+                                yield_detail=labelValue;
+                            }else{
+                                environment=labelValue;
+                            }
+                        }
+                    });
+
+                    $.ajax({
+                        type: 'POST',
+                        url: "/update_data",
+                        dataType: 'json', //服务端返回json格式的数据
+
+                        data: {'area': area, 'growth_period': growth_period, 'yield_info': yield_info,'yield_detail':yield_detail,'environment':environment},
+                        success: function (response) { // 这里的data就是返回的json格式的数据
+                            const data = response.data; // 获取返回的数据
+                            const container = $('#html'); // 目标容器
+
+                            // 清空现有内容（可选）
+                            container.empty();
+
+                            // 遍历数据并动态生成 HTML
+                            data.forEach(item => {
+                                    let imgSrc = '';
+                                    if (item.crop_type === '玉米') {
+                                        imgSrc = '../static/images/ym.jpg';
+                                    } else if (item.crop_type === '水稻') {
+                                        imgSrc = '../static/images/sd.jpg';
+                                    } else if (item.crop_type === '小麦') {
+                                        imgSrc = '../static/images/xm.jpg';
+                                    } else {
+                                        imgSrc = '../static/images/mh.jpg';
+                                    }
+
+                                    const html = `
+                        <div class="col-xl-3 col-lg-3 col-md-3">
+                            <div class="prooduct-details-box">
+                                <div class="media">
+                                    <img src="${imgSrc}" alt="">
+                                    <div class="ms-3" style="text-align: center">
+                                        <div class="product-name">
+                                            <h6><a href="javascript:;" title="">${item.name}</a></h6>
+                                        </div>
+                                        <div class="price">
+                                            <div class="text-muted me-2">作物类别: ${item.crop_type}</div>
+                                        </div>
+                                        <div class="avaiabilty">
+                                            <div class="text-success">种植区域：${item.area}</div>
+                                            <a type="button" class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                id="see" href="/see/${item.id}?username={{ request.user.username }}">查看详情
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                                    container.append(html); // 将生成的 HTML 插入到容器中
+                                })
+                            $('#count1').html(data.length)
+                        }
+                        });
+                }
+            });
+        });
+        // 配置观察选项
+        const config = {childList: true, subtree: true};
+
+        // 开始观察 .clearList 元素
+        observer.observe($('.clearList')[0], config);
+    </script>
+{% endblock %}
+

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>农作物品种推荐系统-注册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            height: 100%;
+            background: #fff url(../static/images/backgroud.png) 50% 50% no-repeat;
+            background-size: cover;
+        }
+
+        .dowebok {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 530px;
+            height: 700px;
+            margin: -350px 0 0 -285px;
+            border: 1px solid #fff;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .form-item {
+            position: relative;
+            width: 420px;
+            margin: 0 auto;
+            padding-bottom: 20px;
+        }
+
+        .form-item input {
+            width: 400px;
+            height: 48px;
+            padding-left: 20px;
+            border: 1px solid #fff;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #fff;
+            background-color: transparent;
+            outline: none;
+        }
+
+        .form-item select {
+            width: 400px;
+            height: 48px;
+            padding-left: 20px;
+            border: 1px solid #fff;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #fff;
+            background-color: transparent;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg fill="white" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .form-item button {
+            width: 100%;
+            height: 50px;
+            border: 0;
+            border-radius: 20px;
+            font-size: 18px;
+            color: #1f6f4a;
+            outline: none;
+            cursor: pointer;
+            background-color: #fff;
+        }
+
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .reg-bar a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .reg-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .reg-bar .reg {
+            float: left;
+        }
+
+        .reg-bar .forget {
+            float: right;
+        }
+
+        .dowebok ::-webkit-input-placeholder {
+            font-size: 18px;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .dowebok :-moz-placeholder {
+            font-size: 18px;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .dowebok ::-moz-placeholder {
+            font-size: 18px;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        .dowebok :-ms-input-placeholder {
+            font-size: 18px;
+            line-height: 1.4;
+            color: #fff;
+        }
+
+        @media screen and (max-width: 500px) {
+            * {
+                box-sizing: border-box;
+            }
+
+            .dowebok {
+                position: static;
+                width: auto;
+                height: auto;
+                margin: 0 30px;
+                border: 0;
+                border-radius: 0;
+            }
+
+            .form-item {
+                width: auto;
+            }
+
+            .form-item input, .form-item button, .reg-bar {
+                width: 100%;
+            }
+        }
+    </style>
+    <link type="text/css" rel="stylesheet" href="../static/layui/css/layui.css"/>
+    <script type="text/javascript" src="../static/js/jquery.min.js"></script>
+    <script type="text/javascript" src="../static/layui/layui.js"></script>
+</head>
+<body>
+<div class="dowebok">
+    <h1 style="color: #fff;margin:0 auto;width: 100%;text-align: center;padding: 40px 0">农作物品种推荐系统-注册</h1>
+    <div class="form-item">
+        <input id="username" type="text" autocomplete="off" placeholder="账户">
+        <div class="error-message" id="username-error"></div>
+    </div>
+    <div class="form-item">
+        <input id="password" type="password" autocomplete="off" placeholder="密码">
+        <div class="error-message" id="password-error"></div>
+    </div>
+    <div class="form-item">
+        <input id="phone" type="tel" autocomplete="off" placeholder="电话">
+        <div class="error-message" id="phone-error"></div>
+    </div>
+    <div class="form-item">
+        <input id="email" type="email" autocomplete="off" placeholder="邮箱">
+        <div class="error-message" id="email-error"></div>
+    </div>
+    <div class="form-item">
+        <select id="zzqy">
+            <option value="">请选择种植区域</option>
+            <option value="华东区">华东区</option>
+            <option value="华南区">华南区</option>
+            <option value="华北区">华北区</option>
+            <option value="华中区">华中区</option>
+            <option value="西南区">西南区</option>
+            <option value="西北区">西北区</option>
+            <option value="东北区">东北区</option>
+            <option value="其他">其他</option>
+        </select>
+        <div class="error-message" id="zzqy-error"></div>
+    </div>
+    <div class="form-item">
+        <select id="zzgm">
+            <option value="">请选择种植规模</option>
+            <option value="0~100">0~100</option>
+            <option value="100~1000">100~1000</option>
+            <option value="1000以上">1000以上</option>
+        </select>
+        <div class="error-message" id="zzgm-error"></div>
+    </div>
+    <div class="form-item">
+        <select id="zzjy">
+            <option value="">请选择种植经验</option>
+            <option value="0经验">0经验</option>
+            <option value="熟练">熟练</option>
+            <option value="精通">精通</option>
+        </select>
+        <div class="error-message" id="zzjy-error"></div>
+    </div>
+    <div class="form-item">
+        <button id="register">注 册</button>
+    </div>
+    <div class="form-item">
+        <a href="/" style="color: #fff;float: right">已有账户？去登录</a>
+    </div>
+</div>
+<script src="../static/js/notify.js"></script>
+<script>
+    function validateForm() {
+        let isValid = true;
+
+        // 验证用户名
+        if ($("#username").val().trim() === "") {
+            $("#username-error").text("用户名不能为空").show();
+            isValid = false;
+        } else {
+            $("#username-error").hide();
+        }
+
+        // 验证密码
+        if ($("#password").val().trim() === "") {
+            $("#password-error").text("密码不能为空").show();
+            isValid = false;
+        } else {
+            $("#password-error").hide();
+        }
+
+        // 验证手机号
+        const phone = $("#phone").val().trim();
+        if (phone === "") {
+            $("#phone-error").text("电话不能为空").show();
+            isValid = false;
+        } else if (phone.length !== 11) {
+            $("#phone-error").text("手机号长度必须为11位").show();
+            isValid = false;
+        } else {
+            $("#phone-error").hide();
+        }
+
+        // 验证邮箱
+        const email = $("#email").val().trim();
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email === "") {
+            $("#email-error").text("邮箱不能为空").show();
+            isValid = false;
+        } else if (!emailRegex.test(email)) {
+            $("#email-error").text("请输入有效的邮箱地址").show();
+            isValid = false;
+        } else {
+            $("#email-error").hide();
+        }
+
+        // 验证种植区域
+        if ($("#zzqy").val() === "") {
+            $("#zzqy-error").text("请选择种植区域").show();
+            isValid = false;
+        } else {
+            $("#zzqy-error").hide();
+        }
+
+        // 验证种植规模
+        if ($("#zzgm").val() === "") {
+            $("#zzgm-error").text("请选择种植规模").show();
+            isValid = false;
+        } else {
+            $("#zzgm-error").hide();
+        }
+
+        // 验证种植经验
+        if ($("#zzjy").val() === "") {
+            $("#zzjy-error").text("请选择种植经验").show();
+            isValid = false;
+        } else {
+            $("#zzjy-error").hide();
+        }
+
+        return isValid;
+    }
+
+    $("#register").click(function () {
+        if (!validateForm()) {
+            return;
+        }
+
+        const username = $("#username").val();
+        const password1 = $("#password").val();
+        const email = $("#email").val();
+        const phone = $('#phone').val();
+        const zzqy = $('#zzqy').val();
+        const zzgm = $('#zzgm').val();
+        const zzjy = $('#zzjy').val();
+
+        $.ajax({
+            type: 'POST',
+            url: "/user/register",
+            dataType: 'json',
+            data: {'username': username, 'password': password1, 'phone': phone, 'email': email, 'zzqy': zzqy, "zzgm": zzgm, 'zzjy': zzjy},
+            success: function (data) {
+                notify.success("注册成功，即将跳转登录！");
+                setTimeout(function () {
+                    window.location.href = "/";
+                }, 1000);
+            },
+            error: function (xhr, type) {
+                if (xhr.status == 401) {
+                    notify.error('用户名或密码不正确！');
+                } else if (xhr.status == 403) {
+                    notify.warning('用户已存在！2s后自动跳转到登录页面', {icon: 7});
+                    setTimeout(function () {
+                        window.location.href = '/';
+                    }, 2000);
+                }
+            }
+        });
+    });
+
+    // 实时验证
+    $("#username, #password, #phone, #email, #zzqy, #zzgm, #zzjy").on("input", function () {
+        validateForm();
+    });
+</script>
+</body>
+</html>

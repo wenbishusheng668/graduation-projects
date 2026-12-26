@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block header %}
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title> 首页 </title>
+
+        <!-- Favicon -->
+        <link rel="shortcut icon" href="{{ url_for('static',filename='home/assets/images/favicon.png') }}"/>
+
+        <!-- Bootstrap icons -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/icons/bootstrap-icons/bootstrap-icons.min.css') }}" type="text/css">
+
+        <!-- Main style file -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/app.min.css') }}" type="text/css">
+
+        <!-- Custom styles -->
+        <style>
+            body {
+                font-family: 'Arial', sans-serif;
+                background-color: #f9f9f9;
+                margin: 0;
+                padding: 0;
+            }
+
+            .container {
+                width: 50%;
+                margin: 50px auto;
+                padding: 30px;
+                border: 2px solid #ccc;  /* Added border */
+                border-radius: 8px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            .container:hover {
+                transform: translateY(-10px); /* Floating effect */
+            }
+
+            h2 {
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 28px; /* Increased font size */
+                font-weight: bold;
+                color: #333;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group label {
+                font-size: 16px;
+                color: #555;
+                margin-bottom: 8px;
+                display: block;
+            }
+
+            .form-group input {
+                width: 100%;
+                padding: 10px;
+                font-size: 16px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                outline: none;
+                transition: border-color 0.3s ease;
+            }
+
+            .form-group input:focus {
+                border-color: #007bff;
+            }
+
+            .button-container {
+                text-align: center;
+                margin-top: 20px;
+            }
+
+            .submit-button {
+                padding: 12px 30px;
+                background-color: #000; /* Changed to black */
+                color: white;
+                font-size: 16px;
+                font-weight: bold;
+                border: none;
+                border-radius: 25px;
+                cursor: pointer;
+                transition: background-color 0.3s, transform 0.2s;
+            }
+
+            .submit-button:hover {
+                background-color: #333; /* Darker black on hover */
+                transform: scale(1.05);
+            }
+
+            .submit-button:active {
+                transform: scale(0.98);
+            }
+
+            /* Responsive design */
+            @media (max-width: 768px) {
+                .container {
+                    width: 80%;
+                    padding: 20px;
+                }
+
+                h2 {
+                    font-size: 24px;
+                }
+            }
+        </style>
+    </head>
+{% endblock %}
+
+{% block index_activate %}class="active"{% endblock %}
+{% block page_title %}添加用户{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2>添加用户</h2>
+        <form action="/adduser" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">用户名：</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码：</label>
+                <input type="text" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">角色：</label>
+                <input type="text" id="role" name="role" required>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" class="submit-button">添加</button>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block script %}
+    <!-- Bundle scripts -->
+    <script src="{{ url_for('static',filename='home/libs/bundle.js') }}"></script>
+
+    <!-- Main Javascript file -->
+    <script src="{{ url_for('static',filename='home/dist/js/app.min.js') }}"></script>
+{% endblock %}

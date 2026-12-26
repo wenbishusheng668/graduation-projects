@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农作物品种推荐系统</title>
+
+    <link href="../static/css/css2.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/css/animate.min.css">
+    <link rel="stylesheet" href="../static/css/swiper.min.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/izeetak.css">
+    <link rel="stylesheet" href="../static/css/izeetak-responsive.css">
+    {% block css %}
+    {% endblock %}
+    <style>
+        /* 设置页面背景颜色为橙色 */
+        body {
+            background-color: #FF9900; /* 橙色背景 */
+            font-family: 'Arial', sans-serif; /* 无衬线字体 */
+            color: #333; /* 文字颜色 */
+        }
+
+        /* 设置导航栏背景颜色 */
+        .main-menu {
+            background-color: #343434; /* 深灰色背景 */
+        }
+
+        /* 设置导航栏文字颜色 */
+        .main-menu a {
+            color: white; /* 白色文字 */
+        }
+
+        /* 设置导航栏悬停效果 */
+        .main-menu a:hover {
+            color: #3498db; /* 悬停时变为浅蓝色 */
+        }
+
+        /* 设置内容区域背景颜色 */
+        .main-slider {
+            background-color: white; /* 白色背景 */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* 添加阴影 */
+        }
+
+        /* 设置标题样式 */
+        .main-menu-wrapper__logo {
+            color: white; /* 白色标题文字 */
+            font-weight: bold;
+        }
+
+        /* 设置欢迎文字样式 */
+        .main-menu-wrapper__cart {
+            color: white; /* 白色文字 */
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+    <header class="main-header clearfix">
+        <nav class="main-menu clearfix">
+            <div class="main-menu-wrapper clearfix">
+                <div class="main-menu-wrapper-inner clearfix">
+                    <div class="main-menu-wrapper__left clearfix">
+                        <div class="main-menu-wrapper__logo" style="font-size: 32px">
+                            农作物品种推荐系统
+                        </div>
+                        <div class="main-menu-wrapper__main-menu">
+                            <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+                            <ul class="main-menu__list">
+                                <li id="index">
+                                    <a href="/index">首页</a>
+                                </li>
+
+                                <li id="analysis"><a href="/shaixuan">农作物列表</a></li>
+                                <li id="tuijian"><a href="/tuijian?username={{ request.user.username }}">农作物推荐</a></li>
+                                <li id="chat">
+                                    <a href="/chat">专家咨询</a>
+                                </li>
+                                <li id="admin">
+                                    <a href="/admin/">后台管理</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="main-menu-wrapper__right">
+                        <div class="main-menu-wrapper__search-box-cart-box">
+                            <a href="" class="main-menu-wrapper__cart icon-avatar">欢迎你、{{ request.user.username }}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="stricky-header stricked-menu main-menu">
+        <div class="sticky-header__content"></div>
+    </div>
+
+    <section class="main-slider">
+        {% block content %}
+        {% endblock %}
+    </section>
+
+</div>
+
+<script src="../static/js/jquery-3.6.0.min.js"></script>
+<script src="../static/js/swiper.min.js"></script>
+<script src="../static/js/izeetak.js"></script>
+</body>
+<script>
+    let currentElemt = window.location.pathname;
+    // nav菜单选择
+    if (currentElemt.indexOf('chat') > -1) {
+        currentElemt = 'chat'
+    } else if (currentElemt.indexOf('zzzn') > -1) {
+        currentElemt = 'zzzn'
+    } else if (currentElemt.indexOf('shaixuan') > -1) {
+        currentElemt = 'shaixuan'
+    } else if (currentElemt.indexOf('index') > -1) {
+        currentElemt = 'index'
+    } else {
+        currentElemt = 'index'
+    }
+    $('#' + currentElemt).addClass('current');
+</script>
+{% block js %}
+{% endblock %}
+</html>

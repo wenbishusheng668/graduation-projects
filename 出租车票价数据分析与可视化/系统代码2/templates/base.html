@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+{% block header %}
+
+{% endblock %}
+<body>
+
+    <!-- preloader -->
+    <div class="preloader">
+        <div class="preloader-icon"></div>
+    </div>
+    <!-- ./ preloader -->
+
+
+
+    <!-- ./ notifications sidebar -->
+
+    <!-- vertical menu -->
+    <div class="menu" style="width:250px">
+        <div class="menu-header">
+            <a href="index.html" class="menu-header-logo">
+                <h3>菜单</h3>
+            </a>
+            <a href="index.html" class="btn btn-sm menu-close-btn">
+                <i class="bi bi-x"></i>
+            </a>
+        </div>
+        <div class="menu-body">
+
+
+           <ul>
+        {% for item in menu_items %}
+        <li >
+            {% if 'sub_items' in item %}
+            <a href="#" class="menu-parent"  >{{ item.title }}</a>
+            <ul class="sub-menu">
+                {% for sub_item in item.sub_items %}
+                <li><a   href="{{ sub_item.url }}">{{ sub_item.title }}</a></li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <a  href="{{ item.url }}">{{ item.title }}</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+        </div>
+    </div>
+    <!-- ./ vertical menu -->
+
+    <!-- layout-wrapper -->
+    <div class="layout-wrapper" style="margin-left: 250px;">
+
+        <!-- header -->
+        <div class="header">
+            <div class="menu-toggle-btn"> <!-- Menu close button for mobile devices -->
+                <a href="#">
+                    <i class="bi bi-list"></i>
+                </a>
+            </div>
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <img width="130" src="{{url_for('static',filename='home/assets/images/logo.svg')}}" alt="logo">
+            </a>
+            <!-- ./ Logo -->
+            <div class="page-title">{% block page_title %} {% endblock %}</div>
+
+            <div class="header-bar ms-auto">
+                <ul class="navbar-nav justify-content-end gap-3">
+
+                    <li>
+                        <a href="#" data-bs-toggle="dropdown" class="btn btn-white py-1 px-2 dropdown-toggle custom-shadow">
+                        <span class="avatar avatar-sm me-2">
+                            <img src="../../static/home/assets/images/user/man_avatar4.jpg"class="rounded-circle" alt="avatar">
+                        </span>
+                            <span class="d-none d-md-inline">{{session.user}}</span>
+                        </a>
+                        <ul class="dropdown-menu">
+
+
+                            <li><a class="dropdown-item" href="/logout">退出账号</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- Header mobile buttons -->
+            <div class="header-mobile-buttons">
+                <a href="#" class="search-bar-btn">
+                    <i class="bi bi-search"></i>
+                </a>
+                <a href="#" class="actions-btn">
+                    <i class="bi bi-three-dots"></i>
+                </a>
+            </div>
+            <!-- ./ Header mobile buttons -->
+        </div>
+        <!-- ./ header -->
+        {% block content %}
+
+        {% endblock %}
+
+        <!-- ./ content-footer -->
+
+    </div>
+    {% block script %}
+
+    {% endblock %}
+
+</body>
+</html>

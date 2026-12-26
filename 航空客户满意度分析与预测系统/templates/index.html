@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <script src="../static/js/jquery.min.js" type="text/javascript" charset='utf-8'></script>
+
+    <script type="text/javascript">
+        // 初始化界面
+        $(function () {
+            $('#li_1').attr('class', 'active');
+            $('#li_2').attr('class', '');
+            $('#li_3').attr('class', '');
+            $('#li_4').attr('class', '');
+
+            // 判断是否登录
+            $.get('/check_login', {},
+                function (data) {
+                    if (data['login'] === true) {
+                        $('#login_register').hide();
+                    }
+                }
+            );
+
+            $("#reg_submit").click(function () {
+                const name = $("#name").val();
+                const password = $("#password").val();
+
+                if ((name === undefined) || (password === undefined) || (name === '') || (password === '')) {
+                    alert('字段不能为空！');
+                    return
+                }
+                $.get('/register/' + name + '/' + password, {},
+                    function (data) {
+                        alert(data['info'])
+                    }
+                );
+            });
+
+            $("#login_submit").click(function () {
+                const name = $("#name").val();
+                const password = $("#password").val();
+
+                if ((name === undefined) || (password === undefined) || (name === '') || (password === '')) {
+                    alert('login_submit字段不能为空！');
+                    return
+                }
+
+                $.get('/login/' + name + '/' + password, {},
+                    function (data) {
+                        alert(data['info']);
+                        if (data['status'] === 'ok') {
+                            $('#login_register').hide();
+                        }
+                    }
+                );
+            });
+
+        });
+    </script>
+
+    <style>
+        .icon-box {
+            margin-top: 80px;
+            padding: 50px 30px;
+            position: relative;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 0 29px 0 rgb(18 66 101 / 8%);
+            transition: all 0.3s ease-in-out;
+            border-radius: 8px;
+            z-index: 1;
+        }
+
+        *, ::after, ::before {
+            box-sizing: border-box;
+        }
+    </style>
+    <div class="" style="padding-top: 80px; margin-left: 100px; margin-right: 100px;">
+        <div class="row">
+            <div class="col-lg-7">
+                <h1>基于数据挖掘的航空客户满意度分析预测系统</h1>
+                <h3 style="line-height: 1.5">航空公司致力于提供多样化的服务以满足乘客需求，包括但不限于提供免费无线网络、免费食物饮品、提供网上预约服务、飞机出口位置、座椅舒适度、卫生状况等，并希望以此提升乘客满意程度；此外，乘客满意度还受到乘客自身因素的影响。本系统利用数据挖掘、机器学习算法挖掘影响客户满意度的重要因素，可给航空公司提供定制化策略，为每名乘客提供专属化服务，从而极大程度上提高乘客满意度。</h3>
+            </div>
+            <div class="col-lg-5 order-1 order-lg-2 hero-img">
+                <img src="/static/img/index.jpg" style="max-width: 100%;height: auto;vertical-align: middle;">
+            </div>
+        </div>
+
+        <div class="text-center" style="padding-top: 50px;" id="login_register">
+            <span style="font-size: 18px;">用户名：</span>
+            <input id="name" style="width: 100px; height: 30px; margin-right: 5px;" type="text">
+            <span style="font-size: 18px;">密&nbsp;&nbsp;&nbsp;码：</span>
+            <input id="password" type="password" style="width: 100px; height: 30px;">
+            <button id="reg_submit" class="btn btn-info" style="width: 80px; margin-left: 10px;">注册</button>
+            <button id="login_submit" class="btn btn-success" style="width: 80px; margin-left: 5px;">登录</button>
+        </div>
+
+        <div class="row icon-boxes">
+            <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
+                <div class="icon-box">
+                    <h3 class="title"><a href="">特征相关性分析</a></h3>
+                    <p class="description" style="font-size: 18px;">利用pandas工具，从Wi-Fi服务、便利性、餐饮、座椅舒适度等角度进行计算特征与患病的斯皮尔曼相关性，绘制相关性热力图。</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
+                <div class="icon-box">
+                    <h3 class="title"><a href="">满意度影响因素分析</a></h3>
+                    <p class="description" style="font-size: 18px;">利用 matplotlib、seaborn等工具对乘客年龄、性别、乘机目的、航程距离、航班舱位等特征进行统计分布的可视化，分析其是否满意的分布区分性。</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
+                <div class="icon-box">
+                    <h3 class="title"><a href="">乘客满意度算法建模</a></h3>
+                    <p class="description" style="font-size: 18px;">利用scikit-learn、xgboost等工具包构建不同机器学习模型，对乘客满意度预测性能进行对比分析，最优模型的测试集预测准确率达到99.5%。</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0">
+                <div class="icon-box">
+                    <h3 class="title"><a href="">可视化交互分析平台</a></h3>
+                    <p class="description" style="font-size: 18px;">后端利用Flask框架搭建 web 服务接口，前端采用 Bootstrap 和 echarts 等框架，构建可视化交互平台，方便对航空公司乘客满意度的在线评估预测。</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

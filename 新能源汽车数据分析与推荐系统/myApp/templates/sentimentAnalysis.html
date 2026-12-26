@@ -1,0 +1,288 @@
+{% extends 'index.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}情感分析 - 用户评论情感倾向研究{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-flex align-items-center justify-content-between">
+                <h4 class="mb-0 font-size-18">💬 情感分析 - 新能源汽车用户评论情感倾向研究</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- 情感分析摘要卡片 -->
+    <div class="row">
+        <div class="col-xl-3 col-md-6">
+            <div class="card mini-stats-wid">
+                <div class="card-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <p class="text-muted fw-medium">总评论数</p>
+                            <h4 class="mb-0">{{ sentiment_summary.total_comments }}</h4>
+                        </div>
+                        <div class="flex-shrink-0 align-self-center">
+                            <div class="mini-stat-icon avatar-sm rounded-circle bg-primary">
+                                <span class="avatar-title">
+                                    <i class="bx bx-copy-alt font-size-24"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card mini-stats-wid">
+                <div class="card-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <p class="text-muted fw-medium">平均情感得分</p>
+                            <h4 class="mb-0">{{ sentiment_summary.avg_sentiment|floatformat:3 }}</h4>
+                        </div>
+                        <div class="flex-shrink-0 align-self-center">
+                            <div class="avatar-sm rounded-circle bg-success mini-stat-icon">
+                                <span class="avatar-title">
+                                    <i class="bx bx-line-chart font-size-24"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card mini-stats-wid">
+                <div class="card-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <p class="text-muted fw-medium">积极评价比例</p>
+                            <h4 class="mb-0 text-success">{{ sentiment_summary.positive_ratio|floatformat:1 }}%</h4>
+                        </div>
+                        <div class="flex-shrink-0 align-self-center">
+                            <div class="avatar-sm rounded-circle bg-info mini-stat-icon">
+                                <span class="avatar-title">
+                                    <i class="bx bx-smile font-size-24"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card mini-stats-wid">
+                <div class="card-body">
+                    <div class="d-flex">
+                        <div class="flex-grow-1">
+                            <p class="text-muted fw-medium">消极评价比例</p>
+                            <h4 class="mb-0 text-danger">{{ sentiment_summary.negative_ratio|floatformat:1 }}%</h4>
+                        </div>
+                        <div class="flex-shrink-0 align-self-center">
+                            <div class="avatar-sm rounded-circle bg-warning mini-stat-icon">
+                                <span class="avatar-title">
+                                    <i class="bx bx-frown font-size-24"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 情感分布饼图 -->
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">📊 情感分布统计</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>情感类别</th>
+                                    <th>数量</th>
+                                    <th>占比</th>
+                                    <th>可视�?/th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-success">
+                                    <td><strong>😊 积极</strong></td>
+                                    <td>{{ sentiment_summary.total_comments|floatformat:0|multiply:sentiment_summary.positive_ratio }}</td>
+                                    <td>{{ sentiment_summary.positive_ratio|floatformat:1 }}%</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-success" 
+                                                 role="progressbar" 
+                                                 style="width: {{ sentiment_summary.positive_ratio|floatformat:1 }}%;"
+                                                 aria-valuenow="{{ sentiment_summary.positive_ratio|floatformat:1 }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                {{ sentiment_summary.positive_ratio|floatformat:1 }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td><strong>😐 中�?/strong></td>
+                                    <td>{{ sentiment_summary.total_comments|floatformat:0|multiply:sentiment_summary.neutral_ratio }}</td>
+                                    <td>{{ sentiment_summary.neutral_ratio|floatformat:1 }}%</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-warning" 
+                                                 role="progressbar" 
+                                                 style="width: {{ sentiment_summary.neutral_ratio|floatformat:1 }}%;"
+                                                 aria-valuenow="{{ sentiment_summary.neutral_ratio|floatformat:1 }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                {{ sentiment_summary.neutral_ratio|floatformat:1 }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="table-danger">
+                                    <td><strong>😞 消极</strong></td>
+                                    <td>{{ sentiment_summary.total_comments|floatformat:0|multiply:sentiment_summary.negative_ratio }}</td>
+                                    <td>{{ sentiment_summary.negative_ratio|floatformat:1 }}%</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-danger" 
+                                                 role="progressbar" 
+                                                 style="width: {{ sentiment_summary.negative_ratio|floatformat:1 }}%;"
+                                                 aria-valuenow="{{ sentiment_summary.negative_ratio|floatformat:1 }}" 
+                                                 aria-valuemin="0" 
+                                                 aria-valuemax="100">
+                                                {{ sentiment_summary.negative_ratio|floatformat:1 }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert alert-info mt-3">
+                        <i class="bx bx-info-circle"></i> 
+                        <strong>整体趋势�?/strong>用户对新能源汽车的评价偏向积极，但仍�?2.8%的消极评价需要关�?                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">🔑 Top 20 高频关键�?/h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for keyword in sentiment_summary.top_keywords %}
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="badge badge-{% if forloop.counter <= 5 %}danger{% elif forloop.counter <= 10 %}warning{% else %}info{% endif %} me-2">
+                                    {{ forloop.counter }}
+                                </span>
+                                <strong class="me-2">{{ keyword.word }}</strong>
+                                <small class="text-muted">{{ keyword.count }} �?/small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="alert alert-warning mt-3">
+                        <i class="bx bx-lightbulb"></i> 
+                        <strong>用户关注点：</strong>续航、能耗、车型、城市驾驶是用户最关心的话�?                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 研究发现与管理启�?-->
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="card-title mb-0">📝 研究发现与管理启�?/h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="mt-3">📊 主要发现</h5>
+                    <ol>
+                        <li><strong>整体情感倾向�?/strong>用户对新能源汽车的整体评价偏向积�?48.8%)，平均情感得分为0.556</li>
+                        <li><strong>车型差异�?/strong>某些车型获得更积极的用户评价，如岚图追光、BEIJING-EU7�?/li>
+                        <li><strong>关键话题�?/strong>用户最关注的方面包括续航、能耗、车型、城市驾驶表现等</li>
+                        <li><strong>影响因素�?/strong>高热度的车型往往获得更多积极评价，形成良性循�?/li>
+                    </ol>
+
+                    <h5 class="mt-4">💡 管理启示</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card border-left-primary shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary">对车企的建议</h6>
+                                    <ul class="mb-0">
+                                        <li>关注用户反馈的关键问�?/li>
+                                        <li>提升满意度较低的方面</li>
+                                        <li>强化优势特征的传�?/li>
+                                        <li>建立情感监测机制</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-left-success shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-success">对营销的建�?/h6>
+                                    <ul class="mb-0">
+                                        <li>利用积极评价进行口碑营销</li>
+                                        <li>针对性改进消极评价提及的问题</li>
+                                        <li>社交媒体推广重点突出优势</li>
+                                        <li>建立危机公关预案</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-left-info shadow-sm h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title text-info">对消费者的建议</h6>
+                                    <ul class="mb-0">
+                                        <li>参考真实用户情感评�?/li>
+                                        <li>关注与自己需求匹配的车型</li>
+                                        <li>理性看待极端评�?/li>
+                                        <li>综合考虑多方面因�?/li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4">🔬 研究价�?/h5>
+                    <div class="alert alert-success">
+                        <ul class="mb-0">
+                            <li>�?基于真实用户评论数据，具有较高可信度</li>
+                            <li>�?量化情感倾向，便于横向对比分�?/li>
+                            <li>�?识别关键影响因素，为决策提供数据支持</li>
+                            <li>�?可视化展示直观易懂，便于理解和传�?/li>
+                        </ul>
+                    </div>
+
+                    <h5 class="mt-4">📈 后续研究方向</h5>
+                    <div class="alert alert-info">
+                        <ul class="mb-0">
+                            <li>结合LDA主题建模深入分析用户关注的具体话�?/li>
+                            <li>时间序列情感趋势分析，追踪情感变�?/li>
+                            <li>多维度情感细粒度分析（价格、性能、服务等�?/li>
+                            <li>与其他因素的综合建模，构建完整的影响因素体系</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <script src="../static/js/jquery.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="../static/css/index.css">
+    <link rel="stylesheet" href="../static/font-awesome-4.7.0/css/font-awesome.css">
+
+    <style>
+        a {
+            text-decoration: none;
+        }
+
+        .carousel-item img {
+            width: 70%;
+            margin: 0 15%;
+            height: 300px;
+        }
+
+        .select {
+            cursor: pointer;
+        }
+
+        .active {
+            color: black;
+            font-weight: bold
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 新上好课 -->
+<div class="bgNew">
+    <div class="bgOneTwoThree">
+        <div class="mustLearn" id='mustLearn'>
+            <div class="newCourseItems">
+                {% for i in sc_list %}
+                    <div class="newItem shengJiTag">
+                        <a>
+                            <div class="newCImg">
+                                <img src="../static/images/h5.jpg" alt="">
+                            </div>
+                            <div class="newCInfo">
+                                <p class='Intr'>{{ i.video.title }}</p>
+                                <div style="display:flex">
+                                    <p>收藏时间:{{ i.collected_at }}</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <script src="../static/js/jquery.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/layui/layui.js"></script>
+    <script src="../static/js/notify.js"></script>
+
+</div>
+</body>
+<script>
+    $(".sc").on('click', function () {
+        var video_id = $(this).attr('video_id');
+        console.log(video_id)
+        $(this).removeClass('fa-star-o')
+        $(this).addClass('fa-star')
+        $.ajax({
+            type: 'POST',
+            url: "/sc",
+            dataType: 'json', //服务端返回json格式的数据
+            data: {'video_id': video_id},
+            success: function (data) { // 这里的data就是返回的json格式的数据
+                notify.success("收藏成功！")
+
+            },
+            error: function (xhr, type) {
+                notify.error("收藏失败！")
+            }
+        });
+
+    })
+
+</script>
+</html>

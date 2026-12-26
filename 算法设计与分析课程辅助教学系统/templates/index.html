@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block css %}
+    <link href="../static/layui/css/layui.css">
+        <script src="../static/js/indexs.js"></script>
+{% endblock %}
+{% block index_active %}active{% endblock %}
+{% block content %}
+ <div id="time_msg">
+            <div id="time_left">
+                <span>当前日期：</span><span id="time">{{ current_day }}</span>
+            </div>
+            <div id="time_right">
+                <span>公告：<img src="../static/images/news.png" /></span>
+                <marquee direction="left" style="width:400px">欢迎使用算法设计与分析课程辅助教学系统</marquee>
+            </div>
+
+        </div>
+        <div class='login_banner'>
+            <div class="banner_base">
+                <ul class='banner'>
+                    <li><img src="../static/images/1.jpg" width='700' style="width: 100%;height: 100%"></li>
+                    <li><img src="../static/images/2.jpg" width='700'></li>
+                    <li><img src="../static/images/3.jpg" width='700'></li>
+                        <li><img src="../static/images/4.jpg" width='700'></li>
+                </ul>
+                <dl></dl>
+            </div>
+
+            <div class='users'>
+                <div class='users_info'>
+                    Hello,欢迎使用算法设计与分析课程辅助教学系统
+                </div>
+            </div>
+        </div>
+
+{% endblock %}
+
+{% block js %}
+
+{% endblock %}

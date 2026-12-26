@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资源配置优化</title>
+</head>
+<body>
+    <h1>输入资源数据进行优化</h1>
+    <form action="/optimize" method="POST">
+        <label for="region">城市区域：</label>
+        <input type="text" id="region" name="region" required><br><br>
+
+        <label for="firestations">消防站数量：</label>
+        <input type="number" id="firestations" name="firestations" required><br><br>
+
+        <label for="firetrucks">消防车数量：</label>
+        <input type="number" id="firetrucks" name="firetrucks" required><br><br>
+
+        <label for="fireextinguishers">灭火器数量：</label>
+        <input type="number" id="fireextinguishers" name="fireextinguishers" required><br><br>
+
+        <label for="firefighters">消防人员数量：</label>
+        <input type="number" id="firefighters" name="firefighters" required><br><br>
+
+        <label for="disasters">灾害事件数量：</label>
+        <input type="number" id="disasters" name="disasters" required><br><br>
+
+        <button type="submit">提交</button>
+    </form>
+</body>
+</html>

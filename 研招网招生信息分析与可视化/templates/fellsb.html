@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block header %}
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title> 首页 </title>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+         font-family: Arial, sans-serif;
+            width: 20%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #444;
+        }
+        label {
+            margin-top: 10px;
+            display: block;
+            color: #666;
+        }
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            box-sizing: border-box; /* Added this line to fix box-sizing */
+        }
+        input[type="submit"] {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+        }
+        input[type="submit"]:hover {
+            background-color: #4cae4c;
+        }
+        form {
+            overflow: hidden; /* Added this line to clear floats */
+        }
+        </style>
+
+        <!-- Favicon -->
+        <link rel="shortcut icon" href="{{ url_for('static',filename='home/assets/images/favicon.png') }}"/>
+
+        <!-- Bootstrap icons -->
+        <link rel="stylesheet"
+              href="{{ url_for('static',filename='home/dist/icons/bootstrap-icons/bootstrap-icons.min.css') }}"
+              type="text/css">
+
+        <!-- Bootstrap Docs -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/bootstrap-docs.css') }}"
+              type="text/css">
+
+        <!-- Slick slide -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/libs/slick/slick.css') }}" type="text/css">
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/libs/slick/slick-theme.css') }}"
+              type="text/css">
+
+        <!-- Main style file -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/app.min.css') }}" type="text/css">
+
+        <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <style type="text/css">
+        .container {
+            width: 60%;
+            height: 100%;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        button {
+            width: 20%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+    </style>
+    </head>
+{% endblock %}
+{% block index_activate %}class="active"{% endblock %}
+{% block page_title %}  人数预测  {% endblock %}
+{% block content %}
+ <div class="container">
+        <h2>招生人数预测</h2>
+        <form action="/fellsb" method="POST">
+
+
+            <label for="学校">学校:</label>
+            <input type="text" id="学校" name="学校" required>
+
+
+
+            <label for="专业">专业:</label>
+            <input type="text" id="专业" name="专业" required>
+
+
+            <button type="submit">预测</button>
+        </form>
+<br>
+        {% if prediction_text %}
+        <h4 style="text-align: center">{{ prediction_text }}</h4>
+        {% endif %}
+    </div>
+
+
+
+{% endblock %}
+<!-- content-footer -->
+{% block script %}
+    <!-- ./ layout-wrapper -->
+
+    <!-- Bundle scripts -->
+    <script src="{{ url_for('static',filename='home/libs/bundle.js') }}"></script>
+
+    <!-- Apex chart -->
+    <script src="{{ url_for('static',filename='home/libs/charts/apex/apexcharts.min.js') }}"></script>
+
+    <!-- Slick slide -->
+    <script src="{{ url_for('static',filename='home/libs/slick/slick.min.js') }}"></script>
+
+    <!-- Examples -->
+    <script src="{{ url_for('static',filename='home/dist/js/examples/dashboard.js') }}"></script>
+
+    <!-- Main Javascript file -->
+    <script src="{{ url_for('static',filename='home/dist/js/app.min.js') }}"></script>
+{% endblock %}

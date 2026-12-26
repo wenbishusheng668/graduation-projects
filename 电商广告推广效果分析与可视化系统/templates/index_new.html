@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商广告推广效果分析可视化系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+        }
+        
+        /* 侧边栏样式 */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 260px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding-top: 60px;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-brand {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 15px 25px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left: 4px solid white;
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* 主内容区域 */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+        
+        /* 卡片样式 */
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            border: none;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            font-weight: bold;
+            padding: 15px 20px;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .stats-card h5 {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .stats-card .display-4 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        /* 图表容器 */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            min-height: 400px;
+        }
+        
+        /* 表格样式 */
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 8px;
+        }
+        
+        .table thead {
+            position: sticky;
+            top: 0;
+            background: #f8f9fa;
+            z-index: 1;
+        }
+        
+        /* 按钮样式 */
+        .btn-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+        
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .page-header h2 {
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- 左侧导航栏 -->
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            🎓 电商广告效果分析
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/" class="{{ 'active' if active_module == 'overview' else '' }}">
+                    <i class="bi bi-speedometer2"></i>
+                    系统概览
+                </a>
+            </li>
+            <li>
+                <a href="/data-distribution" class="{{ 'active' if active_module == 'data-distribution' else '' }}">
+                    <i class="bi bi-pie-chart-fill"></i>
+                    数据分布分析
+                </a>
+            </li>
+            <li>
+                <a href="/feature-analysis" class="{{ 'active' if active_module == 'feature-analysis' else '' }}">
+                    <i class="bi bi-bar-chart-line"></i>
+                    特征工程分析
+                </a>
+            </li>
+            <li>
+                <a href="/model-performance" class="{{ 'active' if active_module == 'model-performance' else '' }}">
+                    <i class="bi bi-graph-up"></i>
+                    模型性能评估
+                </a>
+            </li>
+            <li>
+                <a href="/insights" class="{{ 'active' if active_module == 'insights' else '' }}">
+                    <i class="bi bi-lightbulb"></i>
+                    洞察与建议
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="main-content">
+        {% if active_module == 'overview' %}
+        <!-- 系统概览页面 -->
+        <div class="page-header">
+            <h2><i class="bi bi-speedometer2"></i> 系统概览</h2>
+            <p class="text-muted">电商广告点击率预测模型综合分析面板</p>
+        </div>
+        
+        <!-- 统计卡片 -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h5>总样本数</h5>
+                    <p class="display-4">{{ "{:,}".format(total_samples) }}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h5>点击样本数</h5>
+                    <p class="display-4">{{ "{:,}".format(positive_samples) }}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h5>未点击样本数</h5>
+                    <p class="display-4">{{ "{:,}".format(negative_samples) }}</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <h5>点击率 (CTR)</h5>
+                    <p class="display-4">{{ "{:.2%}".format(ctr) }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特征分析 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-bar-chart-line"></i> 特征分析
+            </div>
+            <div class="card-body">
+                <h5 class="mb-3"><i class="bi bi-graph-up"></i> 特征重要性 Top 20</h5>
+                {% if feature_importance_image %}
+                <div class="chart-container mb-4">
+                    <img src="data:image/png;base64,{{ feature_importance_image }}" class="img-fluid" alt="特征重要性">
+                </div>
+                {% endif %}
+                
+                <h5 class="mb-3"><i class="bi bi-diagram-3"></i> 特征分布</h5>
+                {% if feature_dist_image %}
+                <div class="chart-container">
+                    <img src="data:image/png;base64,{{ feature_dist_image }}" class="img-fluid" alt="特征分布">
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- 模型性能 -->
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-graph-up"></i> 模型性能对比
+            </div>
+            <div class="card-body">
+                {% if model_perf_image %}
+                <div class="chart-container mb-4">
+                    <img src="data:image/png;base64,{{ model_perf_image }}" class="img-fluid" alt="模型性能对比">
+                </div>
+                {% endif %}
+                
+                <h5 class="mb-3">模型详细信息</h5>
+                <div id="model-details">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if active_module == 'data-distribution' %}
+        <!-- 数据分布分析页面 -->
+        <div class="page-header">
+            <h2><i class="bi bi-pie-chart-fill"></i> 数据分布分析</h2>
+            <p class="text-muted">数据集基本统计信息与分布特征</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-table"></i> 数据统计信息
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>特征名称</th>
+                                <th>均值</th>
+                                <th>标准差</th>
+                                <th>最小值</th>
+                                <th>最大值</th>
+                                <th>唯一值数</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feature-stats-body">
+                            <tr>
+                                <td colspan="6" class="text-center">加载中...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if active_module == 'feature-analysis' %}
+        <!-- 特征工程分析页面 -->
+        <div class="page-header">
+            <h2><i class="bi bi-bar-chart-line"></i> 特征工程分析</h2>
+            <p class="text-muted">特征重要性评估与相关性分析</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-trophy"></i> 特征重要性排名
+            </div>
+            <div class="card-body">
+                {% if feature_importance_image %}
+                <div class="chart-container">
+                    <img src="data:image/png;base64,{{ feature_importance_image }}" class="img-fluid" alt="特征重要性">
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-grid-3x3-gap"></i> 特征相关性热力图
+            </div>
+            <div class="card-body">
+                {% if correlation_heatmap_image %}
+                <div class="chart-container">
+                    <img src="data:image/png;base64,{{ correlation_heatmap_image }}" class="img-fluid" alt="相关性热力图">
+                </div>
+                {% else %}
+                <p class="text-muted text-center">暂无数据</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if active_module == 'model-performance' %}
+        <!-- 模型性能评估页面 -->
+        <div class="page-header">
+            <h2><i class="bi bi-graph-up"></i> 模型性能评估</h2>
+            <p class="text-muted">多模型对比与 ROC 曲线分析</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-bar-chart"></i> 模型性能对比
+            </div>
+            <div class="card-body">
+                {% if model_perf_image %}
+                <div class="chart-container mb-4">
+                    <img src="data:image/png;base64,{{ model_perf_image }}" class="img-fluid" alt="模型性能对比">
+                </div>
+                {% endif %}
+                
+                <h5 class="mb-3">ROC 曲线对比</h5>
+                {% if roc_curve_image %}
+                <div class="chart-container mb-4">
+                    <img src="data:image/png;base64,{{ roc_curve_image }}" class="img-fluid" alt="ROC 曲线">
+                </div>
+                {% endif %}
+                
+                <h5 class="mb-3">详细指标</h5>
+                <div id="model-details">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">加载中...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if active_module == 'insights' %}
+        <!-- 洞察与建议页面 -->
+        <div class="page-header">
+            <h2><i class="bi bi-lightbulb"></i> 洞察与建议</h2>
+            <p class="text-muted">基于模型分析的业务洞察与优化建议</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-file-text"></i> 关键发现
+            </div>
+            <div class="card-body">
+                <h5>主要洞察</h5>
+                <ul>
+                    <li>用户行为特征是预测点击率的最重要因素</li>
+                    <li>时间特征对点击率有显著影响</li>
+                    <li>广告价格与点击率存在非线性关系</li>
+                    <li>高消费能力用户对广告更敏感</li>
+                </ul>
+                
+                <h5 class="mt-4">投放策略建议</h5>
+                <div class="alert alert-info">
+                    <strong><i class="bi bi-info-circle"></i> 精准投放建议：</strong>
+                    <ul class="mb-0 mt-2">
+                        <li>针对高价值用户群体优先投放高价值广告</li>
+                        <li>在用户活跃时段（如晚间）增加广告曝光</li>
+                        <li>根据用户历史行为调整广告创意</li>
+                        <li>对新用户采用试探性投放策略</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        // 加载特征统计信息
+        function loadFeatureStats() {
+            fetch('/api/feature_stats')
+                .then(response => response.json())
+                .then(data => {
+                    const tbody = document.getElementById('feature-stats-body');
+                    if (tbody) {
+                        tbody.innerHTML = '';
+                        
+                        Object.entries(data).forEach(([feature, stats]) => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${feature}</td>
+                                <td>${stats.mean !== 'N/A' ? stats.mean.toFixed(4) : 'N/A'}</td>
+                                <td>${stats.std !== 'N/A' ? stats.std.toFixed(4) : 'N/A'}</td>
+                                <td>${stats.min !== 'N/A' ? stats.min.toFixed(2) : 'N/A'}</td>
+                                <td>${stats.max !== 'N/A' ? stats.max.toFixed(2) : 'N/A'}</td>
+                                <td>${stats.nunique}</td>
+                            `;
+                            tbody.appendChild(row);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('加载特征统计信息失败:', error);
+                    const tbody = document.getElementById('feature-stats-body');
+                    if (tbody) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-danger">加载失败</td></tr>';
+                    }
+                });
+        }
+        
+        // 加载模型详细信息
+        function loadModelDetails() {
+            fetch('/api/model_details')
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('model-details');
+                    if (container && Object.keys(data).length > 0) {
+                        container.innerHTML = '';
+                        
+                        Object.entries(data).forEach(([model, metrics]) => {
+                            const card = document.createElement('div');
+                            card.className = 'card mb-3';
+                            card.innerHTML = `
+                                <div class="card-header bg-light text-dark">
+                                    <h6 class="mb-0">${model.toUpperCase()} 模型</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="row mb-2">
+                                                <div class="col-6"><strong>AUC:</strong></div>
+                                                <div class="col-6">${metrics.auc.toFixed(4)}</div>
+                                            </div>
+                                            <div class="row mb-2">
+                                                <div class="col-6"><strong>准确率:</strong></div>
+                                                <div class="col-6">${(metrics.accuracy * 100).toFixed(2)}%</div>
+                                            </div>
+                                            <div class="row mb-2">
+                                                <div class="col-6"><strong>精确率:</strong></div>
+                                                <div class="col-6">${(metrics.precision * 100).toFixed(2)}%</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row mb-2">
+                                                <div class="col-6"><strong>召回率:</strong></div>
+                                                <div class="col-6">${(metrics.recall * 100).toFixed(2)}%</div>
+                                            </div>
+                                            <div class="row mb-2">
+                                                <div class="col-6"><strong>F1 分数:</strong></div>
+                                                <div class="col-6">${metrics.f1.toFixed(4)}</div>
+                                            </div>
+                                            <div class="row mb-2">
+                                                <div class="col-6"><strong>特异度:</strong></div>
+                                                <div class="col-6">${(metrics.specificity * 100).toFixed(2)}%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                            container.appendChild(card);
+                        });
+                    }
+                })
+                .catch(error => {
+                    console.error('加载模型详细信息失败:', error);
+                    const container = document.getElementById('model-details');
+                    if (container) {
+                        container.innerHTML = '<div class="alert alert-warning">暂无模型数据</div>';
+                    }
+                });
+        }
+        
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFeatureStats();
+            loadModelDetails();
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

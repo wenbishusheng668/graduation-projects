@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block header %}
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title> 首页 </title>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+         font-family: Arial, sans-serif;
+            width: 20%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #444;
+        }
+        label {
+            margin-top: 10px;
+            display: block;
+            color: #666;
+        }
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            box-sizing: border-box; /* Added this line to fix box-sizing */
+        }
+        input[type="submit"] {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+        }
+        input[type="submit"]:hover {
+            background-color: #4cae4c;
+        }
+        form {
+            overflow: hidden; /* Added this line to clear floats */
+        }
+        </style>
+
+        <!-- Favicon -->
+        <link rel="shortcut icon" href="{{ url_for('static',filename='home/assets/images/favicon.png') }}"/>
+
+        <!-- Bootstrap icons -->
+        <link rel="stylesheet"
+              href="{{ url_for('static',filename='home/dist/icons/bootstrap-icons/bootstrap-icons.min.css') }}"
+              type="text/css">
+
+        <!-- Bootstrap Docs -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/bootstrap-docs.css') }}"
+              type="text/css">
+
+        <!-- Slick slide -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/libs/slick/slick.css') }}" type="text/css">
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/libs/slick/slick-theme.css') }}"
+              type="text/css">
+
+        <!-- Main style file -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/app.min.css') }}" type="text/css">
+
+        <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <style type="text/css">
+       .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #2c3e50;
+        }
+
+        input, select {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        button {
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: #f9f9f9;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        td {
+            background-color: #ecf0f1;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+    </head>
+{% endblock %}
+{% block index_activate %}class="active"{% endblock %}
+{% block page_title %}  {% endblock %}
+{% block content %}
+  <div class="container">
+        <h1>票价预测</h1>
+
+        <!-- 预测表单 -->
+        <form action="/anlaze" method="POST">
+            <label for="passenger_count">乘客数量:</label>
+            <input type="number" id="passenger_count" name="passenger_count" required><br>
+
+            <label for="ride_distance">乘车距离 (公里):</label>
+            <input type="number" id="ride_distance" name="ride_distance" step="0.01" required><br>
+
+            <label for="city_level">城市等级:</label>
+            <select name="city_level" id="city_level" required>
+                <option value="一线城市">一线城市</option>
+                <option value="二线城市">二线城市</option>
+                <option value="三线城市">三线城市</option>
+                <option value="四线城市">四线城市</option>
+            </select><br>
+
+            <label for="season">季节:</label>
+            <select name="season" id="season" required>
+                <option value="春季">春季</option>
+                <option value="夏季">夏季</option>
+                <option value="秋季">秋季</option>
+                <option value="冬季">冬季</option>
+            </select><br>
+
+            <label for="nature">性质:</label>
+            <select name="nature" id="nature" required>
+                <option value="专车">专车</option>
+                <option value="拼车">拼车</option>
+            </select><br>
+
+            <label for="ride_time">上车时间 (分钟):</label>
+            <input type="number" id="ride_time" name="ride_time" required><br>
+
+            <button type="submit">预测票价</button>
+        </form>
+
+        {% if prediction_lr is not none %}
+            <!-- 预测结果表格 -->
+            <table>
+                <thead>
+                    <tr>
+                        <th>模型名称</th>
+                        <th>预测票价 (元)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>线性回归模型</td>
+                        <td>{{ prediction_lr }}</td>
+                    </tr>
+                    <tr>
+                        <td>随机森林模型</td>
+                        <td>{{ prediction_rf }}</td>
+                    </tr>
+                    <tr>
+                        <td>决策树模型</td>
+                        <td>{{ prediction_dt }}</td>
+                    </tr>
+                    <tr>
+                        <td>支持向量机模型</td>
+                        <td>{{ prediction_svm }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>模型对比图</h2>
+            <img src="{{ plot_url }}" alt="Prediction Comparison">
+        {% endif %}
+    </div>
+
+{% endblock %}
+<!-- content-footer -->
+{% block script %}
+    <!-- ./ layout-wrapper -->
+
+    <!-- Bundle scripts -->
+    <script src="{{ url_for('static',filename='home/libs/bundle.js') }}"></script>
+
+    <!-- Apex chart -->
+    <script src="{{ url_for('static',filename='home/libs/charts/apex/apexcharts.min.js') }}"></script>
+
+    <!-- Slick slide -->
+    <script src="{{ url_for('static',filename='home/libs/slick/slick.min.js') }}"></script>
+
+    <!-- Examples -->
+    <script src="{{ url_for('static',filename='home/dist/js/examples/dashboard.js') }}"></script>
+
+    <!-- Main Javascript file -->
+    <script src="{{ url_for('static',filename='home/dist/js/app.min.js') }}"></script>
+{% endblock %}

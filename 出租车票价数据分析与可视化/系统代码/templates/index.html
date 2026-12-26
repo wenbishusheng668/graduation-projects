@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block header %}
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title> 首页 </title>
+        <style>
+            .upload-wrapper {
+  margin: 50px auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background-color: #fff;
+  text-align: center;
+}
+ table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+
+
+        th {
+          text-align: center;
+
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+.upload-btn {
+  position: relative;
+  display: inline-block;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background-color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-top: 30px;
+}
+.upload-btn:hover {
+  background-color: #f5f5f5;
+}
+.upload-btn > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.upload-btn > input[type="file"] {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  width: 100%;
+}
+h1{
+margin-top: 40%;
+margin-left: 5%;
+}
+        </style>
+
+        <!-- Favicon -->
+        <link rel="shortcut icon" href="{{ url_for('static',filename='home/assets/images/favicon.png') }}"/>
+
+        <!-- Bootstrap icons -->
+        <link rel="stylesheet"
+              href="{{ url_for('static',filename='home/dist/icons/bootstrap-icons/bootstrap-icons.min.css') }}"
+              type="text/css">
+
+        <!-- Bootstrap Docs -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/bootstrap-docs.css') }}"
+              type="text/css">
+
+        <!-- Slick slide -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/libs/slick/slick.css') }}" type="text/css">
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/libs/slick/slick-theme.css') }}"
+              type="text/css">
+
+        <!-- Main style file -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='home/dist/css/app.min.css') }}" type="text/css">
+
+        <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <link rel="stylesheet" type="text/css" href="https://unpkg.com/vis-network/standalone/umd/vis-network.min.css">
+
+    <style type="text/css">
+        #network {
+            width: 100%;
+            height: 100%;
+        }
+        img{
+         width: 100%;
+            height: 100%;
+
+        }
+
+    </style>
+    </head>
+{% endblock %}
+{% block index_activate %}class="active"{% endblock %}
+{% block page_title %} 首页 {% endblock %}
+{% block content %}
+ <div id="network"> <h1 class="h">欢迎来到{{name}}！</h1>
+
+
+
+     <img src="{{ url_for('static',filename='img_1.png') }}">
+
+ </div>
+
+
+
+
+{% endblock %}
+
+<!-- content-footer -->
+{% block script %}
+    <!-- ./ layout-wrapper -->
+
+    <!-- Bundle scripts -->
+    <script src="{{ url_for('static',filename='home/libs/bundle.js') }}"></script>
+
+    <!-- Apex chart -->
+    <script src="{{ url_for('static',filename='home/libs/charts/apex/apexcharts.min.js') }}"></script>
+
+    <!-- Slick slide -->
+    <script src="{{ url_for('static',filename='home/libs/slick/slick.min.js') }}"></script>
+
+    <!-- Examples -->
+    <script src="{{ url_for('static',filename='home/dist/js/examples/dashboard.js') }}"></script>
+
+    <!-- Main Javascript file -->
+    <script src="{{ url_for('static',filename='home/dist/js/app.min.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机生成试卷</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>随机生成试卷</h1>
+    <input type="text" id="examName" placeholder="请输入试卷名称" />
+    <button onclick="generateExam()">生成试卷</button>
+
+    <div id="result"></div>
+
+    <script>
+        // AJAX 请求函数
+        function generateExam() {
+            const examName = document.getElementById('examName').value.trim();
+
+            if (!examName) {
+                alert("请输入试卷名称！");
+                return;
+            }
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/generate_exam', true); // 假设后端接口为 /generate_exam
+            xhr.setRequestHeader('Content-Type', 'application/json');
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.status) {
+                        document.getElementById('result').innerHTML = `
+                            <p>试卷生成成功！</p>
+                            <p>试卷ID: ${response.exam_id}</p>
+                            <p>试卷标题: ${examName}</p>
+                        `;
+                    } else {
+                        document.getElementById('result').innerText = "试卷生成失败，请重试！";
+                    }
+                }
+            };
+
+            xhr.send(JSON.stringify({ title: examName }));
+        }
+    </script>
+</body>
+</html>

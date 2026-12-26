@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% block css %}
+<script src="../static/js/jquery.min.js"></script>
+<script src="../static/js/bootstrap.min.js"></script>
+<link rel="stylesheet" href="../static/css/bootstrap.min.css">
+<link rel="stylesheet" href="../static/css/chat.css">
+<style>
+    body {
+        background-image: url('../static/img/background.jpg');
+        background-size: cover;
+        background-attachment: fixed;
+        background-color: #eeeeee;
+    }
+.main-slider{
+    margin:40px auto;
+    text-align: center;
+    width:80%;
+}
+.user_text p{
+    cursor: pointer;
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="container1">
+    <div class="leftSide">
+        <div class="user_list">
+            <div class="friend_list">专家列表</div>
+            <ul>
+                {% for i in contactors %}
+                    <li class="talker_list" tabindex="1">
+                        <div class="user_id">{{ i.id }}</div>
+                        <div class="talker_type">1</div>
+                        <div class="user_text">
+                            <p class="user_name">{{ i.username }}</p>
+                            <p class="user_message"></p>
+                        </div>
+                        <div class="user_time"></div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="rightSide">
+        <h3 class="talker_name">未选择聊天对象</h3>
+        <div class="index_message"></div>
+        {% for i in contactors %}
+
+            <div class="message contactor {{ i.id }}" id="message"></div>
+
+        {% endfor %}
+        <div class="input_box">
+            <textarea type="text" class="form-control" placeholder="请输入" id="txt" rows="3"></textarea>
+            <input type="button" class="btn btn-default" value="发送" id="sendMessage">
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+{% block js %}
+
+<script>
+    var socket;
+    var session;
+    var talker = "";
+    var talker_type = "";
+    var talker_name = "";
+    var readyState = false;
+    var history_read = false;
+
+
+    $(".message").hide();
+    $(document).ready(function () {
+
+        $("#addTalker_type1").click(function (data) {
+            let csrftoken = $('[name="csrfmiddlewaretoken"]').val();
+            $.ajax({
+                url: "/addTalker",
+                type: "POST",
+                data: {
+                    "csrfmiddlewaretoken": csrftoken,
+                    "user_id": "{{ user_id }}",
+                    "talker_type": '1',
+                    "talker": $("#talker").val(),
+                },
+                success: function (data) {
+                    if (data.success == '200') {
+                        alert("添加成功！")
+                        location.reload()
+                    } else if (data.success == '201') {
+                        alert("添加失败！")
+                    } else if (data.success == '202') {
+                        alert("不能为空！")
+                    } else if (data.success == '203') {
+                        alert("已经是好友！")
+                    } else if (data.success == '204') {
+                        alert("找不到该联系人！")
+                    }
+                }
+            })
+        })
+
+        $("#addTalker_type2").click(function () {
+            let csrftoken = $('[name="csrfmiddlewaretoken"]').val();
+            $.ajax({
+                url: "/addTalker",
+                type: "POST",
+                data: {
+                    "user_id": "{{ user_id }}",
+                    "talker_type": '2',
+                    "talker": $("#talker").val(),
+                },
+                success: function (data) {
+                    if (data.success == '200') {
+                        alert("添加成功！")
+                        location.reload()
+                    } else if (data.success == '201') {
+                        alert("添加失败！")
+                    } else if (data.success == '202') {
+                        alert("不能为空！")
+                    } else if (data.success == '203') {
+                        alert("已经在群组里了！")
+                    } else if (data.success == '204') {
+                        alert("找不到该群组！")
+                    }
+                }
+            })
+        })
+
+        $("#sendMessage").click(function () {
+           if (talker == "" || talker_type == "") {
+                alert("请选择聊天对象！")
+                return
+            }
+            let message = $("#txt").val()
+            let json = JSON.stringify({
+                "message": message,
+                "talker_type": talker_type,
+                "talker": talker,
+            }).toString();
+                $.ajax({
+                    type: 'POST',
+                    url: "/add_msg",
+                    dataType: 'json', //服务端返回json格式的数据
+                    data: {'message': message, 'talker': talker},
+                    success: function (data) { // 这里的data就是返回的json格式的数据
+                         div = "<ul class=\"content\" id=\"chatbox\"> <li class=\"me\"><img src='../static/img/man.png' title=\"{{ username }}\"><span>" + message + "</span></li>"
+                    {#$("#message").append("<div>" + "{{ username }}" + ":" + msg.message + "</div>")#}
+                    if (talker_type == '1') {
+                        $(".contactor" + "." + talker).append(div)
+                        $(".contactor" + "." + talker).scrollTop($(".contactor" + "." + talker)[0].scrollHeight);
+                    } else if (talker_type == '2') {
+                        $(".group_msg" + "." + talker).append(div)
+                        $(".group_msg" + "." + talker).scrollTop($(".group_msg" + "." + talker)[0].scrollHeight);
+                    }
+                    },
+                    error: function (xhr, type) {
+
+                    }
+                });
+            $("#txt").val("")
+            if (talker_type == '1') {
+                $(".contactor" + "." + talker).scrollTop($(".contactor" + "." + talker)[0].scrollHeight);
+            } else if (talker_type == '2') {
+                $(".group_msg" + "." + talker).scrollTop($(".group_msg" + "." + talker)[0].scrollHeight);
+            }
+
+        })
+
+        $(".talker_list").click(function () {
+            talker = $(this).find(".user_id").text()
+            talker_type = $(this).find(".talker_type").text()
+            talker_name = $(this).find(".user_name").text()
+            $(".talker_name").text(talker_name)
+            //console.log(talker_type)
+
+            $(" .index_message").hide()
+            $(".message").hide()
+
+            if (history_read == false) {
+                {% for i in historys %}
+                    h_user_id = "{{ i.user_id}}";
+                    h_username = "";
+                    h_talker_type = "{{ i.talker_type }}";
+                    h_talker_id = "{{ i.talker_id }}";
+                    h_talker_name = "{{ i.talker_name}}"
+                    h_create_time = "{{ i.create_time }}";
+                    h_content = "{{ i.content }}";
+                    console.log(h_user_id,h_username,h_talker_type,h_talker_id,h_content)
+                    if (h_talker_type == "1") {
+                        if (h_user_id == {{ request.user.id }}) {
+                            div = "<ul class=\"content\" id=\"chatbox\"> <li class=\"me\"><img src='../static/img/man.png' title=\"{{ i.username }}\"><span>" + h_content + "</span></li>"
+                            $(".contactor" + "." + h_talker_id).append(div)
+                        } else if (h_talker_id == {{ request.user.id }}) {
+                            div = "<ul class=\"content\" id=\"chatbox\"> <li class=\"other\"><img src='../static/img/man.png' title=\"" + h_username + "\"><span>" + h_content + "</span></li>"
+                            $(".contactor" + "." + h_user_id).append(div)
+                        }
+                        console.log(div)
+
+
+                    } else if (h_talker_type == "2") {
+                        if (h_user_id == {{ request.user.id }}) {
+                            div = "<ul class=\"content\" id=\"chatbox\"> <li class=\"me\"><img src='../static/img/head/man.png' title=\"{{ i.username }}\"><span>" + h_content + "</span></li>"
+                            $(".group_msg" + "." + h_talker_id).append(div)
+                        } else {
+                            div = "<ul class=\"content\" id=\"chatbox\"> <li class=\"other\"><img src='../static/img/man.png' title=\"" + h_username + "\"><span>" + h_content + "</span></li>"
+                            $(".group_msg" + "." + h_talker_id).append(div)
+                        }
+
+                    }
+
+
+                {% endfor %}
+
+
+                history_read = true
+            }
+            if (talker_type == "1") {
+                $(".contactor" + "." + talker).show()
+               $(".contactor" + "." + talker).scrollTop($(".contactor" + "." + talker)[0].scrollHeight);
+            } else if (talker_type == "2") {
+                $(".group_msg" + "." + talker).show()
+                $(".group_msg" + "." + talker).scrollTop($(".group_msg" + "." + talker)[0].scrollHeight);
+
+            }
+
+
+        })
+
+
+    })
+
+
+</script>
+{% endblock %}

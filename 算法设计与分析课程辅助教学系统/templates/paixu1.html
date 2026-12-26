@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        #container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-top: 20px;
+        }
+        .bar {
+            width: 20px;
+            margin: 0 2px;
+            background-color: skyblue;
+            transition: height 0.3s ease, background-color 0.3s ease;
+        }
+        .highlight {
+            background-color: red; /* 高亮当前比较的元素 */
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h1>快速排序可视化</h1>
+    <div id="container"></div>
+    <button onclick="startQuickSort()">开始排序</button>
+{% endblock %}
+
+{% block js %}
+
+    <script>
+        const container = document.getElementById('container');
+        const arraySize = 20; // 数组大小
+        let array = [];
+
+        // 生成随机数组并初始化柱状图
+        function generateRandomArray() {
+            array = [];
+            container.innerHTML = ''; // 清空容器
+            for (let i = 0; i < arraySize; i++) {
+                const value = Math.floor(Math.random() * 100) + 1; // 随机高度
+                array.push(value);
+                createBar(value, i); // 创建柱状图
+            }
+        }
+
+        // 创建柱状图
+        function createBar(height, index) {
+            const bar = document.createElement('div');
+            bar.style.height = `${height * 4}px`; // 放大高度以便观察
+            bar.classList.add('bar');
+            bar.dataset.index = index; // 添加索引
+            container.appendChild(bar);
+        }
+
+        // 高亮柱状图
+        function highlightBar(index, isHighlight) {
+            const bars = Array.from(container.children);
+            if (index >= 0 && index < bars.length) {
+                if (isHighlight) {
+                    bars[index].classList.add('highlight'); // 添加高亮样式
+                } else {
+                    bars[index].classList.remove('highlight'); // 移除高亮样式
+                }
+            }
+        }
+
+        // 交换柱状图位置
+        function swapBars(index1, index2) {
+            const bars = Array.from(container.children);
+            const tempHeight = bars[index1].style.height;
+            bars[index1].style.height = bars[index2].style.height;
+            bars[index2].style.height = tempHeight;
+        }
+
+        // 延迟函数
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // 快速排序主函数
+        async function quickSort(arr, left = 0, right = arr.length - 1) {
+            if (left >= right) return;
+
+            const pivotIndex = await partition(arr, left, right);
+            await Promise.all([
+                quickSort(arr, left, pivotIndex - 1),
+                quickSort(arr, pivotIndex + 1, right)
+            ]);
+        }
+
+        // 分区函数
+        async function partition(arr, left, right) {
+            const pivot = arr[Math.floor((right + left) / 2)];
+            let i = left;
+            let j = right;
+
+            while (i <= j) {
+                while (arr[i] < pivot) {
+                    highlightBar(i, false); // 取消高亮
+                    i++;
+                }
+                while (arr[j] > pivot) {
+                    highlightBar(j, false); // 取消高亮
+                    j--;
+                }
+
+                if (i <= j) {
+                    highlightBar(i, true); // 高亮 i 柱状图
+                    highlightBar(j, true); // 高亮 j 柱状图
+                    [arr[i], arr[j]] = [arr[j], arr[i]]; // 交换元素
+                    swapBars(i, j); // 更新柱状图
+                    await sleep(500); // 模拟延迟
+                    highlightBar(i, false); // 取消高亮
+                    highlightBar(j, false); // 取消高亮
+                    i++;
+                    j--;
+                }
+            }
+
+            return i;
+        }
+
+        // 开始排序
+        async function startQuickSort() {
+            generateRandomArray(); // 生成随机数组
+            await quickSort(array); // 开始排序
+        }
+
+        // 页面加载时初始化
+        window.onload = generateRandomArray;
+    </script>
+{% endblock %}

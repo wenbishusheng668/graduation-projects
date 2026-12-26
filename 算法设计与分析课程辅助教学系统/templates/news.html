@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block alfx_active %}active{% endblock %}
+{% block css %}
+    <link href="../static/layui/css/layui.css" rel="stylesheet"/>
+    <link href="../static/css/design.css" rel="stylesheet"/>
+    <script src="../static/layui/layui.js"></script>
+{% endblock %}
+{% block news_active %}active{% endblock %}
+
+
+{#{% block content %}#}
+{#    <div class="layui-collapse" lay-accordion="">#}
+{#    {% for i in cases %}#}
+{#        <div class="layui-colla-item">#}
+{#            <h2 class="layui-colla-title">案例分析{{ forloop.counter }}、{{ i.title }}</h2>#}
+{#            <div class="layui-colla-content layui-show">#}
+{#                <p>{{ i.content }}</p>#}
+{#            </div>#}
+{#        </div>#}
+{#    {% endfor%}#}
+{##}
+{#    </div>#}
+{##}
+{#{% endblock %}#}
+
+{% block content %}
+    <div class="layui-collapse" lay-accordion="">
+    {% for i in cases %}
+        <div class="layui-colla-item">
+            <h2 class="layui-colla-title">案例分析{{ forloop.counter }}、{{ i.title }}</h2>
+            <div class="layui-colla-content">  <!-- 移除 layui-show 类 -->
+                <p>{{ i.content }}</p>
+            </div>
+        </div>
+    {% endfor%}
+    </div>
+{% endblock %}
+
+{% block js %}
+<script>
+layui.use(['element', 'layer'], function(){
+  var element = layui.element;
+  var layer = layui.layer;
+
+  //监听折叠
+  element.on('collapse(test)', function(data){
+    layer.msg('展开状态：'+ data.show);
+  });
+});
+</script>
+{% endblock %}

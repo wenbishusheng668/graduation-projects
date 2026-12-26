@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <style>
+        /* 通用字体和布局 */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: url('../static/img.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* 顶部系统标题栏 */
+        .header {
+            position: absolute;
+            top: 10%;
+            left: 0;
+            right: 0;
+            color: black;
+            padding: 10px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        /* 注册框容器 */
+        .container {
+            margin-top: 10%;
+            width: 270px;
+            background: linear-gradient(135deg, #e8a1be, #4CAF50); /* 渐变背景 */
+            padding: 40px;
+            border-radius: 15px; /* 圆角 */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* 更柔和的阴影 */
+            text-align: center;
+            opacity: 0.9; /* 背景略透明 */
+            backdrop-filter: blur(10px); /* 背景模糊效果 */
+        }
+
+        h2 {
+            color: #fff;
+            font-size: 30px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        /* 输入框样式 */
+        input[type="text"],
+        input[type="password"] {
+            padding: 12px;
+            margin: 10px 0;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #4CAF50; /* 焦点时边框颜色变化 */
+            outline: none;
+        }
+
+        /* 注册按钮样式 */
+        button {
+            padding: 12px;
+            width: 100%;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* 注册链接样式 */
+        a {
+            color: #fff;
+            text-decoration: none;
+            margin-top: 10px;
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* 消息提示框 */
+        .msg {
+            color: red;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 系统标题 -->
+    <div class="header">
+        {{name}}系统
+    </div>
+
+    <!-- 注册表单 -->
+    <div class="container">
+        <h2>注册</h2>
+
+        <!-- 显示消息 -->
+        <div class="msg">{{ msg }}</div>
+
+        <!-- 注册表单 -->
+        <form action="{{url_for('register')}}" method="post" onsubmit="return validatePassword()">
+            <input type="text" placeholder="用户名" name="username" required><br>
+            <input type="password" placeholder="密码" id="password" name="password" required><br>
+            <input type="password" placeholder="确认密码" id="confirm_password" name="confirm_password" required><br>
+            <span id="password_error" style="color: red;"></span><br>
+            <button type="submit">注册</button>
+        </form>
+
+        <script>
+        function validatePassword() {
+            var password = document.getElementById("password").value;
+            var confirm_password = document.getElementById("confirm_password").value;
+            if (password != confirm_password) {
+                document.getElementById("password_error").textContent = "两次密码输入不一致";
+                return false;
+            } else {
+                document.getElementById("password_error").textContent = "";
+                // 注册成功后弹窗提示
+                alert("注册成功！");
+                // 跳转到指定页面
+                return true;
+            }
+        }
+        </script>
+
+        <!-- 登录链接 -->
+        <div>
+            <p>已有账号? <a href="/">去登录</a></p>
+        </div>
+    </div>
+</body>
+</html>

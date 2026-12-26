@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block ld_active %} active {% endblock %}
+{% block css %}
+    <!--Bootsrap Table-->
+    <style>
+        #toolbar {
+          margin: 0;
+        }
+        /*修复分页next按钮布局*/
+       .page-item.page-next, .page-item.page-prev{
+           flex: 0 0 auto;
+       }
+    </style>
+    <link rel="stylesheet" href="../static/plugins/bootstrap-table/bootstrap-table.min.css">
+ <link rel="stylesheet" href="../static/css/bootstrap.min.css">
+    <link href="../static/plugins/tabler/css/tabler.min.css" rel="stylesheet"/>
+    <link href="../static/plugins/tabler/css/demo.min.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block content %}
+     <div class="container-xl " >
+        <div class="card-group" >
+            {% for i in planting %}
+              <div class="card" style="width: 80%;margin: 10px auto">
+                <div class="card-header">
+                  <h3 class="card-title">
+                      <div class="text-muted text-center">农作物名称:{{ i.crop_variety.crop_type }}</div>
+                  </h3>
+                </div>
+                <div class="card-body">
+                    <div class="card-title" style="font-size: 1.2em">播种指南:</div>
+                    {% autoescape off %}
+                        <pre style="background-color: #EDF1F2;font-size: 1em">{{ i.sowing_instructions }}</pre>
+                    {% endautoescape %}
+
+                    <div class="card-title" style="font-size: 1.2em">施肥指南:</div>
+                    <pre style="background-color: #EDF1F2;font-size: 1em">{{ i.fertilization_instructions }}</pre>
+                  <div class="card-title" style="font-size: 1.2em">灌溉指南:</div>
+                    <pre style="background-color: #EDF1F2;font-size: 1em">{{ i.irrigation_instructions }}</pre>
+                  <div class="card-title" style="font-size: 1.2em">病虫害防治指南:</div>
+                    <pre style="background-color: #EDF1F2;font-size: 1em">{{ i.pest_control_instructions }}</pre>
+                </div>
+              </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+{% endblock %}
+
+{% block js %}
+    <script src="../static/js/jquery.min.js"></script>
+    <script src="../static/plugins/bootstrap-table/bootstrap-table.min.js"></script>
+    <script src="../static/plugins/bootstrap-table/bootstrap-table-zh-CN.js"></script>
+
+    <!-- 消息弹层组件 依赖jquery -->
+    <script src="../static/layer/layer.js"></script>
+    <!-- 点击查询按钮页面向下滑到底部 依赖jquery -->
+    <script type="text/javascript">
+        jQuery(document).ready(function($){
+            $('.scan-btn').click(function(){$('html,body').animate({scrollTop:$('.footer').offset().top}, 100);}); //100ms
+        });
+
+    </script>
+    <!-- 回车键查询按钮触发 依赖jquery -->
+    <script type="text/javascript">
+            $(document).keydown(function(event) {
+                    if (event.keyCode == 13) {
+                        $(".scan-btn").click();
+                    }
+                });
+
+        </script>
+{% endblock %}

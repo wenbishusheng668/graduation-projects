@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+
+{% block css %}
+    <link rel="stylesheet" type="text/css" href="../static/css/list.css"/>
+    <link rel="stylesheet" type="text/css" href="../static/css/filter.css">
+
+{% endblock %}
+
+
+
+
+
+{% block content %}
+    <div class="w1200">
+        <div class="list-screen">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body pb-2">
+                            <div class="row" id="html">
+                                {% for i in crop_variety %}
+                                    <div class="col-xl-3 col-lg-3 col-md-3">
+                                        <div class="prooduct-details-box">
+                                            <div class="media">
+                                                {% if i.crop_type == '玉米' %}
+                                                    <img src="../static/images/ym.jpg" alt="">
+                                                {% elif i.crop_type == '水稻' %}
+                                                    <img src="../static/images/sd.jpg" alt="">
+                                                {% elif i.crop_type == '小麦' %}
+                                                    <img src="../static/images/xm.jpg" alt="">
+                                                {% else %}
+                                                    <img src="../static/images/mh.jpg" alt="">
+                                                {% endif %}
+                                                <div class=" ms-3" style="text-align: center">
+                                                    <div class="product-name">
+                                                        <h6><a href="javascript:;" title="">{{ i.name }}</a></h6>
+                                                    </div>
+                                                    <div class="price">
+                                                        <div class="text-muted me-2">作物类别: {{ i.crop_type }}</div>
+                                                    </div>
+                                                    <div class="avaiabilty">
+                                                        <div class="text-success">种植区域：{{ i.area }}</div>
+                                                        <a type="button"
+                                                           class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                           id="see" href="/see/{{ i.id }}?username={{ request.user.username }}">查看详情
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    <script type="text/javascript" src="../static/js/jquery-1.5.1.js"></script><!--日期控件，JS库版本不能过高否则tab会失效-->
+    <script type="text/javascript" src="../static/js/ui.tab.js"></script>
+    <script type="text/javascript" src="../static/js/shaixuan.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var tab = new $.fn.tab({
+                tabList: "#demo1 .ui-tab-container .ui-tab-list li",
+                contentList: "#demo1 .ui-tab-container .ui-tab-content"
+            });
+            var tab = new $.fn.tab({
+                tabList: "#demo1 .ui-tab-container .ui-tab-list2 li",
+                contentList: "#demo1 .ui-tab-container .ui-tab-content2"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function (e) {
+            $("#selectList").find(".more").toggle(function () {
+                $(this).addClass("more_bg");
+                $(".more-none").show()
+            }, function () {
+                $(this).removeClass("more_bg");
+                $(".more-none").hide()
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var taboy_box = $(".lefttable-list");
+            taboy_box.children("tbody").find("tr:gt(2)").hide();
+            $(".leftbox-morea").toggle(function () {
+                    $(this).parent().prev().find("tr").show();
+                    $(this).addClass("more-i")
+                }, function () {
+                    $(this).removeClass("more-i");
+                    $(this).parent().prev().children("tbody").find("tr:gt(2)").hide();
+                }
+            );
+        });
+    </script>
+    <script>
+        // 使用 MutationObserver 监听 DOM 变化
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.addedNodes.length > 0) {
+                    // 遍历新增的节点
+                    var area = '';
+                    var growth_period = '';
+                    var yield_info = '';
+                    var yield_detail='';
+                    var disease='';
+                    $(mutation.addedNodes).each(function () {
+                        const $this = $(this);
+                        if ($this.hasClass('selectedInfor')) {
+                            // 获取 span 和 label 的值
+                            const spanValue = $this.find('span').text().trim();
+                            const labelValue = $this.find('label').text().trim();
+                            console.log(spanValue,labelValue)
+                            if (spanValue == '地理位置') {
+                                area = labelValue
+                            } else if (spanValue === '生长周期') {
+                                growth_period = labelValue;
+                            } else if(spanValue === '作物产量'){
+                                yield_info = labelValue;
+                            }else if(spanValue === '作物类别'){
+                                yield_detail=labelValue;
+                            }else{
+                                disease=labelValue;
+                            }
+                        }
+                    });
+                    $.ajax({
+                        type: 'POST',
+                        url: "/update_data",
+                        dataType: 'json', //服务端返回json格式的数据
+                        data: {'area': area, 'growth_period': growth_period, 'yield_info': yield_info,'yield_detail':yield_detail,'disease':disease},
+                        success: function (response) { // 这里的data就是返回的json格式的数据
+                            const data = response.data; // 获取返回的数据
+                            const container = $('#html'); // 目标容器
+
+                            // 清空现有内容（可选）
+                            container.empty();
+
+                            // 遍历数据并动态生成 HTML
+                            data.forEach(item => {
+                                    let imgSrc = '';
+                                    if (item.crop_type === '玉米') {
+                                        imgSrc = '../static/images/ym.jpg';
+                                    } else if (item.crop_type === '水稻') {
+                                        imgSrc = '../static/images/sd.jpg';
+                                    } else if (item.crop_type === '小麦') {
+                                        imgSrc = '../static/images/xm.jpg';
+                                    } else {
+                                        imgSrc = '../static/images/mh.jpg';
+                                    }
+
+                                    const html = `
+                        <div class="col-xl-3 col-lg-3 col-md-3">
+                            <div class="prooduct-details-box">
+                                <div class="media">
+                                    <img src="${imgSrc}" alt="">
+                                    <div class="ms-3" style="text-align: center">
+                                        <div class="product-name">
+                                            <h6><a href="javascript:;" title="">${item.name}</a></h6>
+                                        </div>
+                                        <div class="price">
+                                            <div class="text-muted me-2">作物类别: ${item.crop_type}</div>
+                                        </div>
+                                        <div class="avaiabilty">
+                                            <div class="text-success">种植区域：${item.area}</div>
+                                            <a type="button" class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                id="see" href="/see/${item.id}">查看详情
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                                    container.append(html); // 将生成的 HTML 插入到容器中
+                                })
+                            $('#count1').html(data.length)
+                        }
+                        });
+                }
+            });
+        });
+        // 配置观察选项
+        const config = {childList: true, subtree: true};
+
+        // 开始观察 .clearList 元素
+        observer.observe($('.clearList')[0], config);
+    </script>
+{% endblock %}
+

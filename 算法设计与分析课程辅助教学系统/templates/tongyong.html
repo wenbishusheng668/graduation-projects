@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block css %}
+
+{% endblock %}
+
+{% block content %}
+
+    <div>
+    <h2>{{ sf_obj.title }}</h2>
+    <p>{{ sf_obj.content }}</p>
+    <img src="{{ sf_obj.image.url }}"  style="width: 500px;height: 400px"/>
+    </div>
+{% endblock %}

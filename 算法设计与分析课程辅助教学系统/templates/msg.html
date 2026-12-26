@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block msg_active %}
+active
+{% endblock %}
+{% block css %}
+    <link rel="stylesheet" href="../static/css/msg.css">
+
+    <style>
+        .msg_container {
+            width: 1000px;
+        }
+
+        .msg_main {
+            height: 100%
+        }
+
+        .commentbox {
+            width: 900px;
+            margin: 20px auto;
+        }
+
+        .mytextarea {
+            width: 100%;
+            overflow: auto;
+            word-break: break-all;
+            height: 100px;
+            color: #000;
+            font-size: 1em;
+            resize: none;
+        }
+
+        .comment-list {
+            width: 900px;
+            margin: 20px auto;
+            clear: both;
+            padding-top: 20px;
+        }
+
+        .comment-list .comment-info {
+            position: relative;
+            margin-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .comment-list .comment-info header {
+            width: 10%;
+            position: absolute;
+        }
+
+        .comment-list .comment-info header img {
+            width: 100%;
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .comment-list .comment-info .comment-right {
+            padding: 5px 0px 5px 11%;
+        }
+
+        .comment-list .comment-info .comment-right h3 {
+            margin: 5px 0px;
+        }
+
+        .comment-list .comment-info .comment-right .comment-content-header {
+            height: 25px;
+        }
+
+        .comment-list .comment-info .comment-right .comment-content-header span, .comment-list .comment-info .comment-right .comment-content-footer span {
+            padding-right: 2em;
+            color: #aaa;
+        }
+
+        .comment-list .comment-info .comment-right .comment-content-header span, .comment-list .comment-info .comment-right .comment-content-footer span.reply-btn, .send, .reply-list-btn {
+            cursor: pointer;
+        }
+
+        .comment-list .comment-info .comment-right .reply-list {
+            border-left: 3px solid #ccc;
+            padding-left: 7px;
+        }
+
+        .comment-list .comment-info .comment-right .reply-list .reply {
+            border-bottom: 1px dashed #ccc;
+        }
+
+        .comment-list .comment-info .comment-right .reply-list .reply div span {
+            padding-left: 10px;
+        }
+
+        .comment-list .comment-info .comment-right .reply-list .reply p span {
+            padding-right: 2em;
+            color: #aaa;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <div class="msg_main">
+        <div class="msg_container">
+            <div class="commentbox">
+                <textarea cols="80" rows="50" placeholder="来说几句吧......" class="mytextarea" id="content"></textarea>
+                <button class="btn btn-info pull-right" id="comment">发帖</button>
+            </div>
+            <div class="comment-list">
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+
+
+
+{% block js %}
+
+    <script type="text/javascript" src="../static/js/jquery.min.js"></script>
+    <script type="text/javascript" src="../static/js/jquery.comment.js"></script>
+    <script type="text/javascript" src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/notify.js"></script>
+    <script type="text/javascript">
+        //初始化数据
+        var arr = {{ result|safe }}
+            $(function () {
+                $(".comment-list").addCommentList({data: arr, add: ""});
+                $("#comment").click(function () {
+                    var is_login = "{{ request.user.is_authenticated }}";
+                    if (is_login=="True") {
+                        console.log($(".mytextarea").val())
+                        if($(".mytextarea").val()==""||$(".mytextarea").val()==undefined){
+                            notify.warning('请输入内容！')
+                            return
+                        }
+                        var obj = new Object();
+                        obj.img = "../static/images/user.png";
+                        obj.replyName = "匿名";
+                        obj.content = $(".mytextarea").val();
+                        obj.browse = "深圳";
+                        obj.osname = "win10";
+                        obj.replyBody = "";
+                        $(".comment-list").addCommentList({data: [], add: obj});
+                        $.ajax({
+                            type: 'POST',
+                            url: "/add_msg",
+                            dataType: 'json', //服务端返回json格式的数据
+                            data: {'content': $(".mytextarea").val()},
+                            success: function (data) { // 这里的data就是返回的json格式的数据
+                                window.location.reload();
+                            },
+                            error: function (xhr, type) {
+                                notify.error("发帖失败！");
+                            }
+                        });
+
+                    }else{
+                        notify.warning('请先登录！')
+                    }
+                });
+
+            })
+    </script>
+{% endblock %}

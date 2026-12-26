@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+{% block header %}
+
+{% endblock %}
+<body>
+
+    <!-- preloader -->
+    <div class="preloader">
+        <div class="preloader-icon"></div>
+    </div>
+    <!-- ./ preloader -->
+
+    <!-- vertical menu -->
+    <div class="menu" style="width: 180px; position: fixed; top: 0; left: 0; bottom: 0; background-color: #2c3e50; padding-top: 20px; box-shadow: 2px 0 10px rgba(0,0,0,0.1);">
+
+        <div class="menu-body" style="padding-left: 20px; padding-right: 20px;">
+            <ul style="list-style-type: none; padding: 0; margin: 0;">
+                {% for item in menu_items %}
+                <li style="border-bottom: 1px solid #34495e;">
+                    {% if 'sub_items' in item %}
+                    <a href="javascript:void(0);" class="menu-parent" style="display: block; padding: 10px; color: white; text-decoration: none; font-size: 16px;">
+                        {{ item.title }}
+                    </a>
+                    <ul class="sub-menu" style="list-style-type: none; padding-left: 20px; margin: 0;">
+                        {% for sub_item in item.sub_items %}
+                        <li>
+                            <a href="{{ sub_item.url }}" style="display: block; padding: 8px; color: #bdc3c7; text-decoration: none; font-size: 14px;">
+                                {{ sub_item.title }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <a href="{{ item.url }}" style="display: block; padding: 10px; color: white; text-decoration: none; font-size: 16px;">
+                        {{ item.title }}
+                    </a>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <!-- ./ vertical menu -->
+
+    <!-- layout-wrapper -->
+    <div class="layout-wrapper" style="margin-left: 180px;">
+        <!-- header -->
+        <div class="header">
+            <div class="menu-toggle-btn"> <!-- Menu close button for mobile devices -->
+                <a href="#">
+                    <i class="bi bi-list"></i>
+                </a>
+            </div>
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <img width="130" src="{{url_for('static',filename='home/assets/images/logo.svg')}}" alt="logo">
+            </a>
+            <!-- ./ Logo -->
+            <div class="page-title">{% block page_title %} {% endblock %}</div>
+
+            <div class="header-bar ms-auto">
+                <ul class="navbar-nav justify-content-end gap-3">
+
+                    <li>
+                        <a href="#" data-bs-toggle="dropdown" class="btn btn-white py-1 px-2 dropdown-toggle custom-shadow">
+                            <span class="avatar avatar-sm me-2">
+                                <img src="../../static/home/assets/images/user/man_avatar4.jpg" class="rounded-circle" alt="avatar">
+                            </span>
+                            <span class="d-none d-md-inline">{{ session.user }}</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/logout">退出账号</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            <!-- Header mobile buttons -->
+            <div class="header-mobile-buttons">
+                <a href="#" class="search-bar-btn">
+                    <i class="bi bi-search"></i>
+                </a>
+                <a href="#" class="actions-btn">
+                    <i class="bi bi-three-dots"></i>
+                </a>
+            </div>
+            <!-- ./ Header mobile buttons -->
+        </div>
+        <!-- ./ header -->
+        {% block content %}
+        {% endblock %}
+
+        <!-- ./ content-footer -->
+    </div>
+    {% block script %}
+
+    {% endblock %}
+
+</body>
+</html>

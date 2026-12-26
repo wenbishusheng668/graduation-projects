@@ -1,0 +1,92 @@
+{% extends "home/base.html" %}
+{% block header %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title> 个人信息 </title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{{url_for('static',filename='home/assets/images/favicon.png')}}"/>
+
+    <!-- Bootstrap icons -->
+    <link rel="stylesheet" href="{{url_for('static',filename='home/dist/icons/bootstrap-icons/bootstrap-icons.min.css')}}" type="text/css">
+
+    <!-- Bootstrap Docs -->
+    <link rel="stylesheet" href="{{url_for('static',filename='home/dist/css/bootstrap-docs.css')}}" type="text/css">
+
+
+    <!-- Main style file -->
+    <link rel="stylesheet" href="{{url_for('static',filename='home/dist/css/app.min.css')}}" type="text/css">
+
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+<body>
+
+{% endblock %}
+
+{% block page_title %} 个人信息 {% endblock %}
+{% block content %}
+    <div class="content ">
+        <div class="card mb-12">
+
+        <br>
+        <div class="profile-cover bg-image mb-4" data-image="{{url_for('static',filename='home/assets/images/profile-bg.jpg')}}">
+            <div
+                class="container d-flex align-items-center h-100 flex-column flex-md-row text-center text-md-start">
+                <div class="avatar avatar-xl me-3">
+                    <img src="{{url_for('static',filename='home/assets/images/user/man_avatar5.jpg')}}" class="rounded-circle"
+                         alt="...">
+                </div>
+                <div class="my-4 my-md-0">
+                    <h3 class="mb-1">{{user.username}}</h3>
+                </div>
+
+            </div>
+
+        </div>
+        <br>
+
+        <form action="{{url_for('home.user_update')}}" method="post" enctype="multipart/form-data">
+            <div class="mb-3" hidden>
+                <label for="exampleInputId" class="form-label">id</label>
+                <input type="text" class="form-control" id="exampleInputId" name="id" placeholder="{{user.id}}" value="{{user.id}}">
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputAge" class="form-label">年龄</label>
+                <input type="text" class="form-control" id="exampleInputAge" name="age" placeholder="{{user.age}}" value="{{user.age}}" >
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputSex" class="form-label">性别</label>
+                <input type="text" class="form-control" id="exampleInputSex" name="sex" placeholder="{{user.sex}}" value="{{user.sex}}" >
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputFavorite" class="form-label">爱好</label>
+                <input type="text" class="form-control" id="exampleInputFavorite" name="favorite" placeholder="{{user.favorite}}" value="{{user.favorite}}" >
+            </div>
+            <div class="mb-3">
+                <label for="exampleInputEmail1" class="form-label">邮箱</label>
+                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email" placeholder="{{user.email}}" value="{{user.email}}">
+            </div>
+            <input type="submit" class="btn btn-primary" value="修改">
+        </form>
+    </div>
+
+
+<!-- ./ layout-wrapper -->
+{% endblock %}
+
+    <!-- content-footer -->
+{% block script %}
+<!-- Bundle scripts -->
+<script src="{{url_for('static',filename='home/libs/bundle.js')}}"></script>
+
+<!-- Examples -->
+<script src="{{url_for('static',filename='home/dist/js/examples/chat.js')}}"></script>
+
+<!-- Main Javascript file -->
+<script src="{{url_for('static',filename='home/dist/js/app.min.js')}}"></script>
+{% endblock %}

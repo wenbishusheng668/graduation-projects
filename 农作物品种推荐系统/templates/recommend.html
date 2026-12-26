@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+        <link rel="stylesheet" type="text/css" href="../static/css/list.css"/>
+    <link rel="stylesheet" type="text/css" href="../static/css/bootstrap.min.css"/>
+
+        <link rel="stylesheet" type="text/css" href="../static/css/filter.css">
+
+</head>
+<body>
+<div style="display: flex;padding:20px">
+    <div>土壤情况:<select id="turang">
+        <option value="黏土">黏土</option>
+         <option value="沙质土壤">沙质土壤</option>
+         <option value="酸性土壤">酸性土壤</option>
+        <option value="中性土壤">中性土壤</option>
+    </select></div>
+     <div></div>
+     <div></div>
+    <button id="rec" class="btn btn-primary">推荐</button>
+</div>
+  <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body pb-2">
+                            <div class="row" id="html">
+                                {% for i in crop_variety %}
+                                    <div class="col-xl-3 col-lg-3 col-md-3">
+                                        <div class="prooduct-details-box">
+                                            <div class="media">
+                                                {% if i.crop_type == '玉米' %}
+                                                    <img src="../static/images/ym.jpg" alt="">
+                                                {% elif i.crop_type == '水稻' %}
+                                                    <img src="../static/images/sd.jpg" alt="">
+                                                {% elif i.crop_type == '小麦' %}
+                                                    <img src="../static/images/xm.jpg" alt="">
+                                                {% else %}
+                                                    <img src="../static/images/mh.jpg" alt="">
+                                                {% endif %}
+                                                <div class=" ms-3" style="text-align: center">
+                                                    <div class="product-name">
+                                                        <h6><a href="javascript:;" title="">{{ i.name }}</a></h6>
+                                                    </div>
+                                                    <div class="price">
+                                                        <div class="text-muted me-2">作物类别: {{ i.crop_type }}</div>
+                                                    </div>
+                                                    <div class="avaiabilty">
+                                                        <div class="text-success">种植区域：{{ i.area }}</div>
+                                                        <a type="button"
+                                                           class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                           id="see" href="/see/{{ i.id }}">查看详情
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+</body>
+    <script type="text/javascript" src="../static/js/jquery.min.js"></script><!--日期控件，JS库版本不能过高否则tab会失效-->
+    <script type="text/javascript" src="../static/js/ui.tab.js"></script>
+<script>
+    $('#rec').on('click',function (){
+         $.ajax({
+                        type: 'POST',
+                        url: "/recommend",
+                        dataType: 'json', //服务端返回json格式的数据
+                        data: {'turang': $("#turang").val()},
+                        success: function (response) { // 这里的data就是返回的json格式的数据
+                            const data = response.data; // 获取返回的数据
+                            const container = $('#html'); // 目标容器
+
+                            // 清空现有内容（可选）
+                            container.empty();
+
+                            // 遍历数据并动态生成 HTML
+                            data.forEach(item => {
+                                    let imgSrc = '';
+                                    if (item.crop_type === '玉米') {
+                                        imgSrc = '../static/images/ym.jpg';
+                                    } else if (item.crop_type === '水稻') {
+                                        imgSrc = '../static/images/sd.jpg';
+                                    } else if (item.crop_type === '小麦') {
+                                        imgSrc = '../static/images/xm.jpg';
+                                    } else {
+                                        imgSrc = '../static/images/mh.jpg';
+                                    }
+
+                                    const html = `
+                        <div class="col-xl-3 col-lg-3 col-md-3">
+                            <div class="prooduct-details-box">
+                                <div class="media">
+                                    <img src="${imgSrc}" alt="">
+                                    <div class="ms-3" style="text-align: center">
+                                        <div class="product-name">
+                                            <h6><a href="javascript:;" title="">${item.name}</a></h6>
+                                        </div>
+                                        <div class="price">
+                                            <div class="text-muted me-2">作物类别: ${item.crop_type}</div>
+                                        </div>
+                                        <div class="avaiabilty">
+                                            <div class="text-success">种植区域：${item.area}</div>
+                                            <a type="button" class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                id="see" href="/see/${item.id}">查看详情
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                                    container.append(html); // 将生成的 HTML 插入到容器中
+                                })
+                            $('#count1').html(data.length)
+                        }
+                        });
+    })
+</script>
+</html>
